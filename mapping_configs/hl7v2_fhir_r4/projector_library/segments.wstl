@@ -41,7 +41,7 @@ def MSH_MessageHeader (required MSH) {
 // Output(s):
 //   Patient: https://www.hl7.org/fhir/Appointment
 //
-def Parse_Appointment(required SCH, AIS, AIL) {
+def Parse_Appointment(required SCH, AIS, AIL, Patient) {
 
   start :  SCH.11[0].4;
     end :  SCH.11[0].5;
@@ -50,6 +50,7 @@ def Parse_Appointment(required SCH, AIS, AIL) {
   status : SCH.25.3;
   //serviceType: AIS.3.2;
   participant[] : Build_SIU_Participant(SCH.20[]);
+  patient: Output_Resource(Patient);
 
   id : $UUID();
   resourceType : "Appointment";
