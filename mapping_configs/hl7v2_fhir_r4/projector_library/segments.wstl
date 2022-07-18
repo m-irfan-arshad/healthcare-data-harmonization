@@ -48,12 +48,13 @@ def Parse_Appointment(required SCH, AIS, AIL) {
   reasonCode : CWE_Code(SCH.7);
   appointmentType : CWE_Code(SCH.8);
   status : SCH.25.3;
-
   //serviceType: AIS.3.2;
   participant[] : Build_SIU_Participant(SCH.20[]);
 
   id : $UUID();
   resourceType : "Appointment";
+  room: AIL.3[0].2.1;
+  location: AIL.3[0].4.1;
 }
 
 // Description: Constructs a FHIR R4 Patient Resource and its related resources based on V2 PID & PD1 Segments
