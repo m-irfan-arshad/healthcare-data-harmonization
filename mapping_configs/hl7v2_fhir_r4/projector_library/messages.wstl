@@ -407,12 +407,15 @@ var MessageHeader : MSH_MessageHeader(SIU.MSH);
   var Encounter : PV1_DG1_Encounter(SIU.PATIENT[0].PV1, "", Patient, "");
   out Resources : Encounter;
 
-  var Appointment : Parse_Appointment(SIU.SCH, SIU.RESOURCES[0].SERVICE[0].AIS, SIU.RESOURCES[0].LOCATION_RESOURCE[0].AIL, Patient);
-
+  var Appointment : Parse_Appointment(SIU.SCH, SIU.RESOURCES[0].SERVICE[0].AIS);
+  var serviceRequest : Parse_ServiceRequest(SIU.RESOURCES[0].SERVICE[0].AIS);
+  var location : Parse_Location(SIU.RESOURCES[0].LOCATION_RESOURCE[0].AIL);
 
   out Resources : Patient;
   out Resources : Appointment;
   out Resources : PID_Account(SIU.PATIENT[0].PID.18, Patient);
+  out Resources : serviceRequest;
+  out Resources : location;
 }
 
 
