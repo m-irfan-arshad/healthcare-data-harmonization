@@ -41,7 +41,7 @@ def MSH_MessageHeader (required MSH) {
 // Output(s):
 //   Patient: https://www.hl7.org/fhir/Appointment
 //
-def Parse_Appointment(required SCH, AIS) {
+def Parse_Appointment(required SCH, AIL, Patient, ServiceRequest) {
 
   start :  SCH.11[0].4;
     end :  SCH.11[0].5;
@@ -49,16 +49,22 @@ def Parse_Appointment(required SCH, AIS) {
   appointmentType : CWE_Code(SCH.8);
   status : SCH.25.3;
   participant[] : Build_SIU_Participant(SCH.20[]);
+  participant[] : Build_Location(AIL);
+  participant[] : Build_Patient(Patient);
+
+  basedOn[] : Build_Reference(Output_Resource(ServiceRequest));
 
   id : $UUID();
   resourceType : "Appointment";
 }
 
-def Parse_ServiceRequest(AIS)
+def Parse_ServiceRequest(AIS, eId)
 {
   id: $UUID();
   resourceType: "ServiceRequest";
   serviceType: AIS.3.2;
+  status: AIS.10;
+  encounter.reference: $StrCat("Encounter/", eId);
 }
 
 def Parse_Location(AIL)
