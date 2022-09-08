@@ -590,6 +590,7 @@ def Build_Participant (required XCN, varCode, varSystem, varDisplay) {
 
 def Build_SIU_Participant (required XCN) {
   actor : Build_Reference(Output_Resource(XCN_Practitioner(XCN)));
+   status : "tentative";
 }
 
 def Build_Location (AIL) {

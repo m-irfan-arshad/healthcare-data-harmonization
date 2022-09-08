@@ -58,12 +58,15 @@ def Parse_Appointment(required SCH, AIL, Patient, ServiceRequest) {
   resourceType : "Appointment";
 }
 
-def Parse_ServiceRequest(AIS, eId)
+def Parse_ServiceRequest(AIS, eId, pId)
 {
   id: $UUID();
   resourceType: "ServiceRequest";
-  serviceType: AIS.3.2;
-  status: AIS.10;
+  //serviceType: AIS.3.2;
+  //status: AIS.10;
+  status: "draft";
+  intent: "filler-order";
+  subject.reference: $StrCat("Patient/", pId);
   encounter.reference: $StrCat("Encounter/", eId);
 }
 

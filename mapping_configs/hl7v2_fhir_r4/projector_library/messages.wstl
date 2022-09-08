@@ -406,7 +406,7 @@ def Transform_SIU(required SIU) {
   var Patient.contact[] (if SIU.NK1) : NK1_Contact(SIU.NK1[]);
   var Encounter : PV1_DG1_Encounter(SIU.PATIENT[0].PV1, "", Patient, "");
   var location : Parse_Location(SIU.RESOURCES[0].LOCATION_RESOURCE[0].AIL);
-  var serviceRequest : Parse_ServiceRequest(SIU.RESOURCES[0].SERVICE[0].AIS, Encounter.id);
+  var serviceRequest : Parse_ServiceRequest(SIU.RESOURCES[0].SERVICE[0].AIS, Encounter.id, Patient.id);
   var Appointment : Parse_Appointment(SIU.SCH, location, Patient, serviceRequest);
 
   out Resources : Encounter;
