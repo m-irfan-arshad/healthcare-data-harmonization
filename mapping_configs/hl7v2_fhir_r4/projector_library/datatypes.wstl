@@ -590,18 +590,18 @@ def Build_Participant (required XCN, varCode, varSystem, varDisplay) {
 
 def Build_Practitioner (required XCN) {
   actor : Build_Reference(Output_Resource(XCN_Practitioner(XCN)));
-   status : "tentative"; // TODO: need investigation
+   status : "tentative";
 }
 
 def Build_Location (AIL) {
   actor : Build_Reference(Output_Resource(AIL));
-  status : "tentative"; // TODO: need investigation
+  status : "tentative";
 }
 
 def Build_Patient(Patient)
 {
   actor: Build_Reference(Patient);
-  status: "accepted"; // TODO: need investigation
+  status: "accepted";
 }
 
 // Description: Constructs a Practitioner resource
