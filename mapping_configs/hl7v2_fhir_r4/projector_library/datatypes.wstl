@@ -588,11 +588,21 @@ def Build_Participant (required XCN, varCode, varSystem, varDisplay) {
   type[0].coding[0].display : varDisplay;
 }
 
-def Build_SIU_Participant (required XCN) {
+def Build_Practitioner (required XCN) {
   actor : Build_Reference(Output_Resource(XCN_Practitioner(XCN)));
-   status: "accepted";
+   status : "tentative";
 }
 
+def Build_Location (AIL) {
+  actor : Build_Reference(Output_Resource(AIL));
+  status : "tentative";
+}
+
+def Build_Patient(Patient)
+{
+  actor: Build_Reference(Patient);
+  status: "accepted";
+}
 
 // Description: Constructs a Practitioner resource
 //
