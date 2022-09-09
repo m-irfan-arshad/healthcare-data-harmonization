@@ -48,7 +48,7 @@ def Parse_Appointment(required SCH, AIL, Patient, ServiceRequest) {
   reasonCode : CWE_Code(SCH.7);
   appointmentType : CWE_Code(SCH.8);
   status : SCH.25.3;
-  participant[] : Build_SIU_Participant(SCH.20[]);
+  participant[] : Build_Practitioner(SCH.20[]);
   participant[] : Build_Location(AIL);
   participant[] : Build_Patient(Patient);
 
