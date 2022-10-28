@@ -11,6 +11,7 @@ def HL7v2_FHIR(message) {
   $this (if message.ADT_A03?) : ADT_A03(message.ADT_A03);
   $this (if message.ADT_A04?) : ADT_A04(message.ADT_A04);
   $this (if message.ADT_A08?) : ADT_A08(message.ADT_A08);
+  $this (if message.ADT_A28?) : ADT_A28(message.ADT_A28);
   $this (if message.OML_O21?) : OML_O21(message.OML_O21);
   $this (if message.ORU_R01?) : ORU_R01(message.ORU_R01);
   $this (if message.ORM_O01?) : ORM_O01(message.ORM_O01);
