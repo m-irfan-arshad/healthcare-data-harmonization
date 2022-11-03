@@ -118,8 +118,13 @@ def PID_PD1_Patient(required PID, PD1) {
   }
   meta.lastUpdated : Convert_DateTime(PID.33);
   telecom[] : XTN_ContactPoint(PID.40[], "home");
-  generalPractitioner[] : Build_Reference(Output_Resource[](XON_Organization[](PD1.3[])));
-  generalPractitioner[] : Build_Reference(Output_Resource[](XCN_Practitioner[](PD1.4[])));
+  if ($Type(PD1) = "array") {
+    generalPractitioner[] : Build_Reference(Output_Resource[](XON_Organization[](PD1[0].3[])));
+    generalPractitioner[] : Build_Reference(Output_Resource[](XCN_Practitioner[](PD1[0].4[])));
+  } else {
+    generalPractitioner[] : Build_Reference(Output_Resource[](XON_Organization[](PD1.3[])));
+    generalPractitioner[] : Build_Reference(Output_Resource[](XCN_Practitioner[](PD1.4[])));
+  }
   active : true;
   id : PatientID(PID);
   resourceType : "Patient";
@@ -218,7 +223,12 @@ def DG1_Condition(required DG1, Patient) {
 //   Location: https://www.hl7.org/fhir/location.html
 //   EpisodeOfCare: https://www.hl7.org/fhir/episodeofcare.html
 //
-def PV1_DG1_Encounter(required PV1, DG1, Patient, Condition) {
+def PV1_DG1_Encounter(required PVone, DG1, Patient, Condition) {
+  if ($Type(PVone) = "array") {
+    var PV1 : PVone[0];
+  } else {
+    var PV1 : PVone;
+  }
   if (PV1.2) {
     var classCoding : CWE_Coding(PV1.2);
     class : Convert_TerminologyCoding(classCoding.code, "HL70004", "Encounter_Class");
