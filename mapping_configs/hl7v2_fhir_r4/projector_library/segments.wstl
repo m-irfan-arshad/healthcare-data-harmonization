@@ -300,7 +300,7 @@ def AL1_AllergyIntolerance (required AL1, Patient) {
 //  reaction[0].manifestation[].text : AL1.5[];
   // TODO(): Generating invalid FHIR JSON
   reaction[0].manifestation[].text : "Place Holder";
-  if ($Type(AL1.5) = "array) {
+  if ($Type(AL1.5) = "array") {
     reaction[0].description: AL1.5[0];
   } else {
     reaction[0].description: AL1.5;
