@@ -300,7 +300,12 @@ def AL1_AllergyIntolerance (required AL1, Patient) {
 //  reaction[0].manifestation[].text : AL1.5[];
   // TODO(): Generating invalid FHIR JSON
   reaction[0].manifestation[].text : "Place Holder";
-  reaction[0].description: AL1.5;
+  if ($Type(AL1.5) = "array) {
+    reaction[0].description: AL1.5[0];
+  } else {
+    reaction[0].description: AL1.5;
+  }
+  
   onsetDateTime : Convert_DateTime(AL1.6);
   patient : Build_Reference(Patient);
   id : $UUID();
