@@ -102,9 +102,9 @@ def PID_PD1_Patient(required PID, PD1) {
   telecom[] : XTN_ContactPoint(PID.13[], "home");
   telecom[] : XTN_ContactPoint(PID.14[], "work");
 // TODO(): Uncomment below
-//  communication[0].language : CWE_CodeableConcept(PID.15);   Need Terminology Mapping: No mappings found in community sheet
 //  communication[0].preferred : true;
 //TODO(): Define Concept Map
+  communication[0].language : CWE_CodeableConcept(PID.15);
   maritalStatus : CWE_CodeableConcept(PID.16);
   identifier[] : ST_Identifier(PID.19);
   identifier[] : DLN_Identifier(PID.20, "DL");
@@ -128,7 +128,6 @@ def PID_PD1_Patient(required PID, PD1) {
   active : true;
   id : PatientID(PID);
   resourceType : "Patient";
-  communication.language.preferred : PID.15.1;
 }
 
 // Description: Constructs a FHIR R4 Accout Resource based on V2 PID-18 Segment and Patient Resource
