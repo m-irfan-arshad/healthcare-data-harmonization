@@ -461,3 +461,11 @@ def Parse_PATIENT_RESULT (required PATIENT_RESULT) {
 
   $this : PARSE_ORDER_OBSERVATION(PATIENT_RESULT.ORDER_OBSERVATION[], Patient);
 }
+
+def PR1_Procedure(required PR1, Patient, Encounter) {
+  code : CWE_CodeableConcept(PR1.3);
+  subject : Build_Reference(Patient);
+  encounter : Build_Reference(Encounter);
+  id : $UUID();
+  resourceType : "Procedure";
+}

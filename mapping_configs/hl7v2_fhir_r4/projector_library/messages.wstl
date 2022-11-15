@@ -46,6 +46,8 @@ def Transform_ADT(required ADT) {
   out Resources : AL1_AllergyIntolerance(ADT.AL1[], Patient);
 
   out Resources : OBX_Observation(ADT.OBX[], Patient);
+
+  out Resources : PR1_Procedure(ADT.PR1[0], Patient, Encounter)
 }
 
 // Description: Define ADT_A01 HL7v2 Message Type (version 2.9) to FHIR R4 transformation
