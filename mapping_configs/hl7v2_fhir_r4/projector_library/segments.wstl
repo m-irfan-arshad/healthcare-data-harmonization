@@ -461,3 +461,15 @@ def Parse_PATIENT_RESULT (required PATIENT_RESULT) {
 
   $this : PARSE_ORDER_OBSERVATION(PATIENT_RESULT.ORDER_OBSERVATION[], Patient);
 }
+
+def Coverage_Coverage(Coverage, Patient, Encounter) {
+  type : CWE_CodeableConcept(Coverage.IN1.15);
+  class.name : Coverage.IN1.9;
+  class.value : Coverage.IN1.8
+  policyHolder : Coverage.IN1.16
+  class.type.coding.code :  "group";
+  subject : Build_Reference(Patient);
+  encounter : Build_Reference(Encounter);
+  id : $UUID();
+  resourceType: "Coverage";
+}
