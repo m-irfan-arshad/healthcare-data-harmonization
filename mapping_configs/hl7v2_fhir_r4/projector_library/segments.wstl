@@ -473,3 +473,11 @@ def Coverage_Coverage(Coverage, Patient, Encounter) {
   id : $UUID();
   resourceType: "Coverage";
 }
+
+def PR1_Procedure(required PR1, Patient, Encounter) {
+  code : CWE_CodeableConcept(PR1.3);
+  subject : Build_Reference(Patient);
+  encounter : Build_Reference(Encounter);
+  id : $UUID();
+  resourceType : "Procedure";
+}

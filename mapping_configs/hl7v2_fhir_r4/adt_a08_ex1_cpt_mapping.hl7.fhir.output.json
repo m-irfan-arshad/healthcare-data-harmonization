@@ -1,0 +1,851 @@
+{
+  "entry": [
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Organization/57a12f93-9dcf-42b2-af30-178e263e6dd0"
+      },
+      "resource": {
+        "id": "57a12f93-9dcf-42b2-af30-178e263e6dd0",
+        "identifier": [
+          {
+            "value": "NYULHLI"
+          }
+        ],
+        "resourceType": "Organization"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "MessageHeader/58c5bf19-858c-4527-ad97-84a4c9da9431"
+      },
+      "resource": {
+        "eventCoding": {
+          "code": "A08",
+          "display": "ADT^A08^",
+          "system": "http://terminology.hl7.org/CodeSystem/v2-0003"
+        },
+        "id": "58c5bf19-858c-4527-ad97-84a4c9da9431",
+        "meta": {
+          "security": [
+            {
+              "code": "1"
+            }
+          ],
+          "tag": [
+            {
+              "code": "T",
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0103"
+            },
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0207"
+            }
+          ]
+        },
+        "resourceType": "MessageHeader",
+        "sender": {
+          "reference": "Organization/57a12f93-9dcf-42b2-af30-178e263e6dd0"
+        },
+        "source": {
+          "endpoint": "unknown",
+          "name": "EPIC"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Device/00bedefd-94ed-457b-b5b8-d83959f5cddb"
+      },
+      "resource": {
+        "id": "00bedefd-94ed-457b-b5b8-d83959f5cddb",
+        "identifier": [
+          {
+            "value": "EPIC"
+          }
+        ],
+        "resourceType": "Device"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Provenance/5404b882-cfc5-4103-8a25-01743e4ee600"
+      },
+      "resource": {
+        "agent": [
+          {
+            "who": {
+              "reference": "Device/00bedefd-94ed-457b-b5b8-d83959f5cddb"
+            }
+          }
+        ],
+        "id": "5404b882-cfc5-4103-8a25-01743e4ee600",
+        "recorded": "2021-11-15T08:53:39.15111115Z",
+        "resourceType": "Provenance",
+        "target": [
+          {
+            "reference": "MessageHeader/58c5bf19-858c-4527-ad97-84a4c9da9431"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Device/50f6dbe6-45bb-4829-841e-5de71bfdae01"
+      },
+      "resource": {
+        "id": "50f6dbe6-45bb-4829-841e-5de71bfdae01",
+        "identifier": [
+          {
+            "value": "EPIC"
+          }
+        ],
+        "resourceType": "Device"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Organization/3762befe-5317-4d14-b288-2392e2f58c55"
+      },
+      "resource": {
+        "id": "3762befe-5317-4d14-b288-2392e2f58c55",
+        "identifier": [
+          {
+            "value": "NYULHLI"
+          }
+        ],
+        "resourceType": "Organization"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Organization/955378a2-5258-48d7-9f4f-2ac21847f336"
+      },
+      "resource": {
+        "id": "955378a2-5258-48d7-9f4f-2ac21847f336",
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                }
+              ]
+            },
+            "value": "NYULHLI"
+          }
+        ],
+        "name": "NYU LANGONE HOSPITAL - LONG ISLAND",
+        "resourceType": "Organization"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/6285a4b5-a59f-41b4-9312-d703aa90e6bb"
+      },
+      "resource": {
+        "id": "6285a4b5-a59f-41b4-9312-d703aa90e6bb",
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "PNPI"
+                }
+              ]
+            },
+            "value": "1962426247"
+          }
+        ],
+        "name": [
+          {
+            "family": "PERSKIN",
+            "given": [
+              "MICHAEL"
+            ]
+          }
+        ],
+        "resourceType": "Practitioner"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/1fdcee56-50b1-4de2-9358-d28775ca4b49"
+      },
+      "resource": {
+        "id": "1fdcee56-50b1-4de2-9358-d28775ca4b49",
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "KID"
+                }
+              ]
+            },
+            "value": "PERSKM01"
+          }
+        ],
+        "name": [
+          {
+            "family": "PERSKIN",
+            "given": [
+              "MICHAEL"
+            ]
+          }
+        ],
+        "resourceType": "Practitioner"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Patient/3f586ed1-2fd5-49c1-9bdc-39e77e5290af"
+      },
+      "resource": {
+        "active": true,
+        "address": [
+          {
+            "country": "US"
+          }
+        ],
+        "birthDate": "1976-11-10",
+        "contact": [
+          {
+            "name": {
+              "family": "PATCH",
+              "given": [
+                "SISTER"
+              ]
+            },
+            "relationship": [
+              {
+                "coding": [
+                  {
+                    "code": "5",
+                    "display": "",
+                    "system": "Relationship-unharmonized",
+                    "version": "v1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "deceasedBoolean": false,
+        "gender": "female",
+        "generalPractitioner": [
+          {
+            "reference": "Organization/955378a2-5258-48d7-9f4f-2ac21847f336"
+          },
+          {
+            "reference": "Practitioner/6285a4b5-a59f-41b4-9312-d703aa90e6bb"
+          },
+          {
+            "reference": "Practitioner/1fdcee56-50b1-4de2-9358-d28775ca4b49"
+          }
+        ],
+        "id": "3f586ed1-2fd5-49c1-9bdc-39e77e5290af",
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "MRN"
+                }
+              ]
+            },
+            "value": "10063798"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "MRN"
+                }
+              ]
+            },
+            "value": "10063798"
+          },
+          {
+            "system": "http://hl7.org/fhir/sid/us-ssn",
+            "type": {
+              "coding": [
+                {
+                  "code": "SB",
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                }
+              ]
+            },
+            "value": "123456789"
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "DL",
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                }
+              ]
+            }
+          }
+        ],
+        "multipleBirthBoolean": false,
+        "name": [
+          {
+            "family": "PATCH",
+            "given": [
+              "SOUR",
+              "A"
+            ]
+          },
+          {
+            "family": "PATCH",
+            "given": [
+              "SOUR"
+            ]
+          }
+        ],
+        "resourceType": "Patient"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "RelatedPerson/1f362c1f-52de-4141-9cc9-08bcf266ed4a"
+      },
+      "resource": {
+        "id": "1f362c1f-52de-4141-9cc9-08bcf266ed4a",
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-ssn",
+            "type": {
+              "coding": [
+                {
+                  "code": "SB",
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                }
+              ]
+            }
+          }
+        ],
+        "name": [
+          {
+            "family": "PATCH",
+            "given": [
+              "SISTER"
+            ]
+          }
+        ],
+        "patient": {
+          "reference": "Patient/3f586ed1-2fd5-49c1-9bdc-39e77e5290af"
+        },
+        "relationship": [
+          {
+            "coding": [
+              {
+                "code": "5",
+                "display": "",
+                "system": "Relationship-unharmonized",
+                "version": "v1"
+              }
+            ]
+          }
+        ],
+        "resourceType": "RelatedPerson"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Condition/d6c11e3b-7246-4563-9e56-b2880c6a4d49"
+      },
+      "resource": {
+        "code": {
+          "coding": [
+            {
+              "display": "Abdominal pain"
+            }
+          ],
+          "text": "Abdominal pain"
+        },
+        "id": "d6c11e3b-7246-4563-9e56-b2880c6a4d49",
+        "resourceType": "Condition",
+        "subject": {
+          "reference": "Patient/3f586ed1-2fd5-49c1-9bdc-39e77e5290af"
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "code": "entered-in-error",
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Location/bddf4fed-e366-4291-8536-1def0bd1cd94"
+      },
+      "resource": {
+        "id": "bddf4fed-e366-4291-8536-1def0bd1cd94",
+        "mode": "instance",
+        "name": "NWEMDE",
+        "partOf": {
+          "reference": "Location/6afcd943-2c69-404c-a1b9-0e87f153527d"
+        },
+        "physicalType": {
+          "coding": [
+            {
+              "code": "si",
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type"
+            }
+          ]
+        },
+        "resourceType": "Location"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Location/9d72655f-d9f6-44b2-bf68-da4d28366992"
+      },
+      "resource": {
+        "id": "9d72655f-d9f6-44b2-bf68-da4d28366992",
+        "mode": "instance",
+        "partOf": {
+          "reference": "Location/bddf4fed-e366-4291-8536-1def0bd1cd94"
+        },
+        "physicalType": {
+          "coding": [
+            {
+              "code": "ro",
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type"
+            }
+          ]
+        },
+        "resourceType": "Location"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Location/c8b9183c-4bea-4f89-83fc-a02b476a3361"
+      },
+      "resource": {
+        "id": "c8b9183c-4bea-4f89-83fc-a02b476a3361",
+        "mode": "instance",
+        "partOf": {
+          "reference": "Location/9d72655f-d9f6-44b2-bf68-da4d28366992"
+        },
+        "physicalType": {
+          "coding": [
+            {
+              "code": "bd",
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type"
+            }
+          ]
+        },
+        "resourceType": "Location"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Location/f1a42cf8-35d1-4cf1-aec6-b3c3897915f3"
+      },
+      "resource": {
+        "id": "f1a42cf8-35d1-4cf1-aec6-b3c3897915f3",
+        "mode": "instance",
+        "name": "NYULHLI",
+        "physicalType": {
+          "coding": [
+            {
+              "code": "si",
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type"
+            }
+          ]
+        },
+        "resourceType": "Location"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Location/6afcd943-2c69-404c-a1b9-0e87f153527d"
+      },
+      "resource": {
+        "id": "6afcd943-2c69-404c-a1b9-0e87f153527d",
+        "mode": "instance",
+        "partOf": {
+          "reference": "Location/f1a42cf8-35d1-4cf1-aec6-b3c3897915f3"
+        },
+        "physicalType": {
+          "coding": [
+            {
+              "code": "bu",
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type"
+            }
+          ]
+        },
+        "resourceType": "Location"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Location/068e241f-1825-4fc0-88c7-2dfdd978a8bc"
+      },
+      "resource": {
+        "id": "068e241f-1825-4fc0-88c7-2dfdd978a8bc",
+        "mode": "instance",
+        "partOf": {
+          "reference": "Location/6afcd943-2c69-404c-a1b9-0e87f153527d"
+        },
+        "physicalType": {
+          "coding": [
+            {
+              "code": "lvl",
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type"
+            }
+          ]
+        },
+        "resourceType": "Location"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "EpisodeOfCare/05bb60ad-c97a-4350-9734-d6ec2de6224a"
+      },
+      "resource": {
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "Condition/d6c11e3b-7246-4563-9e56-b2880c6a4d49"
+            },
+            "role": {
+              "coding": [
+                {
+                  "display": "10800;EPT"
+                }
+              ]
+            }
+          }
+        ],
+        "id": "05bb60ad-c97a-4350-9734-d6ec2de6224a",
+        "patient": {
+          "reference": "Patient/3f586ed1-2fd5-49c1-9bdc-39e77e5290af"
+        },
+        "resourceType": "EpisodeOfCare",
+        "status": "finished"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/d509123d-12e8-4075-a6ba-8854c5006d07"
+      },
+      "resource": {
+        "class": {
+          "code": "EMER",
+          "display": "emergency",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "version": "v1"
+        },
+        "diagnosis": [
+          {
+            "condition": {
+              "reference": "Condition/d6c11e3b-7246-4563-9e56-b2880c6a4d49"
+            }
+          }
+        ],
+        "episodeOfCare": [
+          {
+            "reference": "EpisodeOfCare/05bb60ad-c97a-4350-9734-d6ec2de6224a"
+          }
+        ],
+        "hospitalization": {
+          "admitSource": {
+            "coding": [
+              {
+                "code": "NonHlthcare"
+              }
+            ]
+          }
+        },
+        "id": "d509123d-12e8-4075-a6ba-8854c5006d07",
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "VN",
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+                }
+              ],
+              "text": "visit number"
+            },
+            "value": "496881271"
+          },
+          {
+            "value": "9687536"
+          }
+        ],
+        "location": [
+          {
+            "location": {
+              "reference": "Location/bddf4fed-e366-4291-8536-1def0bd1cd94"
+            },
+            "status": "active"
+          },
+          {
+            "location": {
+              "reference": "Location/9d72655f-d9f6-44b2-bf68-da4d28366992"
+            },
+            "status": "active"
+          },
+          {
+            "location": {
+              "reference": "Location/c8b9183c-4bea-4f89-83fc-a02b476a3361"
+            },
+            "status": "active"
+          },
+          {
+            "location": {
+              "reference": "Location/f1a42cf8-35d1-4cf1-aec6-b3c3897915f3"
+            },
+            "status": "active"
+          },
+          {
+            "location": {
+              "reference": "Location/6afcd943-2c69-404c-a1b9-0e87f153527d"
+            },
+            "status": "active"
+          },
+          {
+            "location": {
+              "reference": "Location/068e241f-1825-4fc0-88c7-2dfdd978a8bc"
+            },
+            "status": "active"
+          }
+        ],
+        "period": {
+          "start": "2021-11-10T10:18:00+11:00"
+        },
+        "resourceType": "Encounter",
+        "status": "in-progress",
+        "subject": {
+          "reference": "Patient/3f586ed1-2fd5-49c1-9bdc-39e77e5290af"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "code": "ER"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Observation/3b689620-bd12-4d14-aab0-742117864f66"
+      },
+      "resource": {
+        "code": {
+          "coding": [
+            {
+              "code": "COMPLETE REGISTRATION",
+              "display": "VISIT HOSPITAL ACCOUNT"
+            }
+          ]
+        },
+        "effectiveDateTime": "2021-11-10T00:00:00+11:00",
+        "id": "3b689620-bd12-4d14-aab0-742117864f66",
+        "resourceType": "Observation",
+        "status": "registered",
+        "subject": {
+          "reference": "Patient/3f586ed1-2fd5-49c1-9bdc-39e77e5290af"
+        },
+        "valueString": "9687536"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Observation/68549836-7b07-4bfc-b049-640e37370d98"
+      },
+      "resource": {
+        "code": {
+          "coding": [
+            {
+              "code": "PRIVATE ENCOUNTER",
+              "display": "PRIVATE HOSPITAL ENCOUNTER FLAG"
+            }
+          ]
+        },
+        "effectiveDateTime": "2021-11-10T00:00:00+11:00",
+        "id": "68549836-7b07-4bfc-b049-640e37370d98",
+        "resourceType": "Observation",
+        "status": "registered",
+        "subject": {
+          "reference": "Patient/3f586ed1-2fd5-49c1-9bdc-39e77e5290af"
+        },
+        "valueString": "NO"
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Procedure/17647f2f-f74a-46ac-9c23-53df19ff47c7"
+      },
+      "resource": {
+        "code": {
+          "coding": [
+            {
+              "code": "POC7",
+              "display": "POCT URINE PREGNANCY",
+              "system": "C4"
+            }
+          ]
+        },
+        "encounter": {
+          "reference": "Encounter/d509123d-12e8-4075-a6ba-8854c5006d07"
+        },
+        "id": "17647f2f-f74a-46ac-9c23-53df19ff47c7",
+        "resourceType": "Procedure",
+        "subject": {
+          "reference": "Patient/3f586ed1-2fd5-49c1-9bdc-39e77e5290af"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "Provenance/82b9334c-f4f0-4a68-91a3-60fa63e3364b"
+      },
+      "resource": {
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "assembler",
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+                }
+              ]
+            },
+            "who": {
+              "reference": "Device/50f6dbe6-45bb-4829-841e-5de71bfdae01"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "code": "author",
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type"
+                }
+              ]
+            },
+            "who": {
+              "reference": "Organization/3762befe-5317-4d14-b288-2392e2f58c55"
+            }
+          }
+        ],
+        "id": "82b9334c-f4f0-4a68-91a3-60fa63e3364b",
+        "recorded": "2021-11-15T08:53:39.15111115Z",
+        "resourceType": "Provenance",
+        "target": [
+          {
+            "reference": "Organization/57a12f93-9dcf-42b2-af30-178e263e6dd0"
+          },
+          {
+            "reference": "MessageHeader/58c5bf19-858c-4527-ad97-84a4c9da9431"
+          },
+          {
+            "reference": "Device/00bedefd-94ed-457b-b5b8-d83959f5cddb"
+          },
+          {
+            "reference": "Provenance/5404b882-cfc5-4103-8a25-01743e4ee600"
+          },
+          {
+            "reference": "Device/50f6dbe6-45bb-4829-841e-5de71bfdae01"
+          },
+          {
+            "reference": "Organization/3762befe-5317-4d14-b288-2392e2f58c55"
+          },
+          {
+            "reference": "Organization/955378a2-5258-48d7-9f4f-2ac21847f336"
+          },
+          {
+            "reference": "Practitioner/6285a4b5-a59f-41b4-9312-d703aa90e6bb"
+          },
+          {
+            "reference": "Practitioner/1fdcee56-50b1-4de2-9358-d28775ca4b49"
+          },
+          {
+            "reference": "Patient/3f586ed1-2fd5-49c1-9bdc-39e77e5290af"
+          },
+          {
+            "reference": "RelatedPerson/1f362c1f-52de-4141-9cc9-08bcf266ed4a"
+          },
+          {
+            "reference": "Condition/d6c11e3b-7246-4563-9e56-b2880c6a4d49"
+          },
+          {
+            "reference": "Location/bddf4fed-e366-4291-8536-1def0bd1cd94"
+          },
+          {
+            "reference": "Location/9d72655f-d9f6-44b2-bf68-da4d28366992"
+          },
+          {
+            "reference": "Location/c8b9183c-4bea-4f89-83fc-a02b476a3361"
+          },
+          {
+            "reference": "Location/f1a42cf8-35d1-4cf1-aec6-b3c3897915f3"
+          },
+          {
+            "reference": "Location/6afcd943-2c69-404c-a1b9-0e87f153527d"
+          },
+          {
+            "reference": "Location/068e241f-1825-4fc0-88c7-2dfdd978a8bc"
+          },
+          {
+            "reference": "EpisodeOfCare/05bb60ad-c97a-4350-9734-d6ec2de6224a"
+          },
+          {
+            "reference": "Encounter/d509123d-12e8-4075-a6ba-8854c5006d07"
+          },
+          {
+            "reference": "Observation/3b689620-bd12-4d14-aab0-742117864f66"
+          },
+          {
+            "reference": "Observation/68549836-7b07-4bfc-b049-640e37370d98"
+          },
+          {
+            "reference": "Procedure/17647f2f-f74a-46ac-9c23-53df19ff47c7"
+          }
+        ]
+      }
+    }
+  ],
+  "identifier": {
+    "value": "112886"
+  },
+  "resourceType": "Bundle",
+  "timestamp": "2021-11-15T08:53:39.15111115Z",
+  "type": "transaction"
+}
