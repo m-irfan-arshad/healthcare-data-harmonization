@@ -47,6 +47,8 @@ def Transform_ADT(required ADT) {
 
   out Resources : OBX_Observation(ADT.OBX[], Patient);
 
+  out Resources : Coverage_Coverage(ADT.INSURANCE[0], Patient, Encounter);
+
   out Resources : PR1_Procedure(ADT.PR1[0], Patient, Encounter)
 }
 
