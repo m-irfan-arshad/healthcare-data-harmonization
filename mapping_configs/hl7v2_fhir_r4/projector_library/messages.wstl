@@ -23,13 +23,17 @@
 //   RelatedPerson: https://www.hl7.org/fhir/stu3/relatedperson.html
 //
 def Transform_ADT(required ADT) {
-  var MessageHeader : MSH_MessageHeader(ADT.MSH);
+  // TODO
+  // create identifier array and populate first element with required fields
+  // ADT.MSH.10 pass into each resource function 
+  var messageType : "ADT";
+  var MessageHeader : MSH_MessageHeader(ADT.MSH, messageType);
   out Resources : MessageHeader;
-  out Resources : HD_Provenance(ADT.MSH.3, ADT.MSH.7, MessageHeader);
-  root Bundle : MSH_Bundle(ADT.MSH.7, ADT.MSH.10);
+  out Resources : HD_Provenance(ADT.MSH.3, ADT.MSH.7, MessageHeader, messageType, ADT.MSH);
+  root Bundle : MSH_Bundle(ADT.MSH, messageType);
   root Provenance : MSH_Provenance(ADT.MSH);
 
-  var Patient : PID_PD1_Patient(ADT.PID, ADT.PD1);
+  var Patient : PID_PD1_Patient(ADT.PID, ADT.PD1, messageType, ADT.MSH);
   var Patient.contact[] (if ADT.NK1) : NK1_Contact(ADT.NK1[]);
   out Resources : Patient;
 
@@ -429,6 +433,8 @@ def RDE_O11(RDE_O11) {
 }
 
 def Transform_SIU(required SIU) {
+  // TODO
+  // create identifier array and populate first element with required fields
   var MessageHeader : MSH_MessageHeader(SIU.MSH);
   out Resources : MessageHeader;
   out Resources : HD_Provenance(SIU.MSH.3, SIU.MSH.7, MessageHeader);

@@ -151,12 +151,13 @@ def MSH_Provenance(required MSH) {
 //   Provenance: https://www.hl7.org/fhir/provenance.html
 //   Device: https://www.hl7.org/fhir/device.html
 //
-def HD_Provenance (required HD, MSH_7, MessageHeader) {
+def HD_Provenance (required HD, MSH_7, MessageHeader, messageType, MSH) {
   agent[0].who : Build_Reference(Output_Resource(HD_Device(HD)));
   recorded : Convert_Instant(MSH_7);
   target[0]: Build_Reference(MessageHeader);
   id : $UUID();
   resourceType : "Provenance";
+  identifier[] : Source_Identifier(messageType, MSH);
 }
 
 // Description: Constructs a Bundle Resource
@@ -167,9 +168,10 @@ def HD_Provenance (required HD, MSH_7, MessageHeader) {
 // Output(s):
 //   Bundle: https://www.hl7.org/fhir/bundle.html
 //
-def MSH_Bundle (MSH_7, MSH_10) {
-  timestamp : Convert_Instant(MSH_7);
-  identifier.value : MSH_10;
+def MSH_Bundle (MSH, messageType) {
+  timestamp : Convert_Instant(MSH.7);
+  identifier.value : MSH.10;
+  identifier[] : Source_Identifier(messageType, MSH);
 }
 
 // Description: Constructs a MessageDefinition resource
@@ -1195,4 +1197,23 @@ def Build_Agent(Code, System, required Who) {
   type.coding[0].code : Code;
   type.coding[0].system : System;
   who : Build_Reference(Who);
+}
+
+// Description: Constructs Identifier datatype
+//
+// Argument(s):
+//   Custom Medtel datatype?
+//   typeCode: a code string to be mapped with Identifier.type code
+//   typeSystem : a system string to be mapped with Identifier.type system
+//
+// Output(s):
+//   Identifier datatype : https://www.hl7.org/fhir/datatypes.html#Identifier
+//
+def Source_Identifier(messageType, MSH) {
+  use : "official";
+  type.text : messageType;
+  system : "Medtel.com";
+  period.start : MSH.7
+  value : MSH.10;
+  assigner : MSH.4;
 }
