@@ -23,37 +23,34 @@
 //   RelatedPerson: https://www.hl7.org/fhir/stu3/relatedperson.html
 //
 def Transform_ADT(required ADT) {
-  // TODO
-  // create identifier array and populate first element with required fields
-  // ADT.MSH.10 pass into each resource function 
   var messageType : "ADT";
   var MessageHeader : MSH_MessageHeader(ADT.MSH, messageType);
   out Resources : MessageHeader;
   out Resources : HD_Provenance(ADT.MSH.3, ADT.MSH.7, MessageHeader, messageType, ADT.MSH);
   root Bundle : MSH_Bundle(ADT.MSH, messageType);
-  root Provenance : MSH_Provenance(ADT.MSH);
+  root Provenance : MSH_Provenance(ADT.MSH, messageType);
 
   var Patient : PID_PD1_Patient(ADT.PID, ADT.PD1, messageType, ADT.MSH);
   var Patient.contact[] (if ADT.NK1) : NK1_Contact(ADT.NK1[]);
   out Resources : Patient;
 
-  out Resources : PID_Account(ADT.PID.18, Patient);
+  out Resources : PID_Account(ADT.PID.18, Patient, messageType, ADT.MSH);
 
-  out Resources : NK1_RelatedPerson(ADT.NK1[], Patient);
+  out Resources : NK1_RelatedPerson(ADT.NK1[], Patient, messageType, ADT.MSH);
 
-  var Condition : DG1_Condition(ADT.DG1[], Patient);
+  var Condition : DG1_Condition(ADT.DG1[], Patient, messageType, ADT.MSH);
   out Resources : Condition;
 
-  var Encounter : PV1_DG1_Encounter(ADT.PV1, ADT.DG1, Patient, Condition);
+  var Encounter : PV1_DG1_Encounter(ADT.PV1, ADT.DG1, Patient, Condition, messageType, ADT.MSH);
   out Resources : Encounter;
 
-  out Resources : AL1_AllergyIntolerance(ADT.AL1[], Patient);
+  out Resources : AL1_AllergyIntolerance(ADT.AL1[], Patient, messageType, ADT.MSH);
 
-  out Resources : OBX_Observation(ADT.OBX[], Patient);
+  out Resources : OBX_Observation(ADT.OBX[], Patient, messageType, ADT.MSH);
 
-  out Resources : Coverage_Coverage(ADT.INSURANCE[0], Patient, Encounter);
+  out Resources : Coverage_Coverage(ADT.INSURANCE[0], Patient, Encounter, messageType, ADT.MSH);
 
-  out Resources : PR1_Procedure(ADT.PR1[0], Patient, Encounter)
+  out Resources : PR1_Procedure(ADT.PR1[0], Patient, Encounter, messageType, ADT.MSH)
 }
 
 // Description: Define ADT_A01 HL7v2 Message Type (version 2.9) to FHIR R4 transformation
@@ -433,8 +430,6 @@ def RDE_O11(RDE_O11) {
 }
 
 def Transform_SIU(required SIU) {
-  // TODO
-  // create identifier array and populate first element with required fields
   var MessageHeader : MSH_MessageHeader(SIU.MSH);
   out Resources : MessageHeader;
   out Resources : HD_Provenance(SIU.MSH.3, SIU.MSH.7, MessageHeader);
