@@ -171,8 +171,7 @@ def HD_Provenance (required HD, MSH_7, MessageHeader, messageType, MSH) {
 //
 def MSH_Bundle (MSH, messageType) {
   timestamp : Convert_Instant(MSH.7);
-  identifier.value : MSH.10;
-  identifier[] : Source_Identifier(messageType, MSH);
+  identifier: Source_Identifier(messageType, MSH);
 }
 
 // Description: Constructs a MessageDefinition resource
