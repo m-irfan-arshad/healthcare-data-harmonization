@@ -137,7 +137,6 @@ def MSH_Provenance(required MSH, messageType) {
     agent[] (if MSH.4): Build_Agent("author", "http://terminology.hl7.org/CodeSystem/provenance-participant-type", Output_Resource(HD_Organization(MSH.4, messageType, MSH)));
     recorded : Convert_Instant(MSH.7);
     id : $UUID();
-    identifier[] : Source_Identifier(messageType, MSH);
     resourceType : "Provenance";
   }
 }
@@ -158,7 +157,6 @@ def HD_Provenance (required HD, MSH_7, MessageHeader, messageType, MSH) {
   target[0]: Build_Reference(MessageHeader);
   id : $UUID();
   resourceType : "Provenance";
-  identifier[] : Source_Identifier(messageType, MSH);
 }
 
 // Description: Constructs a Bundle Resource
@@ -593,8 +591,8 @@ def Build_Participant (required XCN, varCode, varSystem, varDisplay, messageType
   type[0].coding[0].display : varDisplay;
 }
 
-def Build_Practitioner (required XCN) {
-  actor : Build_Reference(Output_Resource(XCN_Practitioner(XCN)));
+def Build_Practitioner (required XCN, messageType, MSH) {
+  actor : Build_Reference(Output_Resource(XCN_Practitioner(XCN, messageType, MSH)));
    status : "tentative";
 }
 
@@ -1221,7 +1219,8 @@ def Source_Identifier(messageType, MSH) {
   use : "official";
   type.text : messageType;
   system : "Medtel.com";
-  period.start : MSH.7
+  period.start : Convert_DateTime(MSH.7);
   value : $StrCat("https://storage.cloud.google.com/mirth-hl7/", MSH.10, ".json");
-  assigner : MSH.4;
+  // assigner : Build_Reference(Organization);
+  assigner : MSH.4.1;
 }

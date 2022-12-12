@@ -31,7 +31,6 @@ def MSH_MessageHeader (required MSH, messageType) {
   responsible : Build_Reference(Output_Resource(XON_Organization(MSH.22, messageType, MSH)));
   id : $UUID();
   resourceType : "MessageHeader";
-  identifier[] : Source_Identifier(messageType, MSH);
 }
 
 // Description: Constructs a FHIR R4 Appointment Resource and its related resources 
@@ -42,14 +41,14 @@ def MSH_MessageHeader (required MSH, messageType) {
 // Output(s):
 //   Patient: https://www.hl7.org/fhir/Appointment
 //
-def Parse_Appointment(required SCH, AIL, Patient, ServiceRequest) {
+def Parse_Appointment(required SCH, AIL, Patient, ServiceRequest, messageType, MSH) {
 
   start :  SCH.11[0].4;
     end :  SCH.11[0].5;
   reasonCode : CWE_Code(SCH.7);
   appointmentType : CWE_Code(SCH.8);
   status : SCH.25.3;
-  participant[] : Build_Practitioner(SCH.20[]);
+  participant[] : Build_Practitioner(SCH.20[], messageType, MSH);
   participant[] : Build_Location(AIL);
   participant[] : Build_Patient(Patient);
 
@@ -57,9 +56,10 @@ def Parse_Appointment(required SCH, AIL, Patient, ServiceRequest) {
 
   id : $UUID();
   resourceType : "Appointment";
+  identifier[] : Source_Identifier(messageType, MSH);
 }
 
-def Parse_ServiceRequest(AIS, eId, pId)
+def Parse_ServiceRequest(AIS, eId, pId, messageType, MSH)
 {
   id: $UUID();
   resourceType: "ServiceRequest";
@@ -69,14 +69,16 @@ def Parse_ServiceRequest(AIS, eId, pId)
   intent: "filler-order";
   subject.reference: $StrCat("Patient/", pId);
   encounter.reference: $StrCat("Encounter/", eId);
+  identifier[] : Source_Identifier(messageType, MSH);
 }
 
-def Parse_Location(AIL)
+def Parse_Location(AIL, messageType, MSH)
 {
   id: $UUID();
   resourceType: "Location";
   room: AIL.3[0].2.1;
   location: AIL.3[0].4.1;
+  identifier[] : Source_Identifier(messageType, MSH);
 }
 
 // Description: Constructs a FHIR R4 Patient Resource and its related resources based on V2 PID & PD1 Segments
@@ -105,7 +107,7 @@ def PID_PD1_Patient(required PID, PD1, messageType, MSH) {
 // TODO(): Uncomment below
 //  communication[0].preferred : true;
 //TODO(): Define Concept Map
-  communication[0].language : CWE_CodeableConcept(PID.15);
+  communication[].language : CWE_CodeableConcept(PID.15);
   maritalStatus : CWE_CodeableConcept(PID.16);
   identifier[] : ST_Identifier(PID.19);
   identifier[] : DLN_Identifier(PID.20, "DL");
@@ -472,15 +474,18 @@ def Parse_PATIENT_RESULT (required PATIENT_RESULT) {
 
 def Coverage_Coverage(Coverage, Patient, Encounter, messageType, MSH) {
   type : CWE_CodeableConcept(Coverage.IN1.15);
-  class.name : Coverage.IN1.9;
-  class.value : Coverage.IN1.8
+  class[] : CoverageClass(Coverage.IN1);
   policyHolder : Coverage.IN1.16
-  class.type.coding.code :  "group";
-  subject : Build_Reference(Patient);
-  encounter : Build_Reference(Encounter);
+  beneficiary : Build_Reference(Patient);
   id : $UUID();
   identifier[]: Source_Identifier(messageType, MSH);
   resourceType: "Coverage";
+}
+
+def CoverageClass(IN1) {
+  name : IN1.9;
+  value : IN1.8;
+  type.coding[].code :  "group";
 }
 
 def PR1_Procedure(required PR1, Patient, Encounter, messageType, MSH) {

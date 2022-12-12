@@ -430,27 +430,26 @@ def RDE_O11(RDE_O11) {
 }
 
 def Transform_SIU(required SIU) {
-  var MessageHeader : MSH_MessageHeader(SIU.MSH);
+  var messageType : "SIU";
+  var MessageHeader : MSH_MessageHeader(SIU.MSH, messageType);
   out Resources : MessageHeader;
-  out Resources : HD_Provenance(SIU.MSH.3, SIU.MSH.7, MessageHeader);
-  root Bundle : MSH_Bundle(SIU.MSH.7, SIU.MSH.10);
-  root Provenance : MSH_Provenance(SIU.MSH);
+  out Resources : HD_Provenance(SIU.MSH.3, SIU.MSH.7, MessageHeader, messageType, SIU.MSH);
+  root Bundle : MSH_Bundle(SIU.MSH, messageType);
+  root Provenance : MSH_Provenance(SIU.MSH, messageType);
 
-  var Patient : PID_PD1_Patient(SIU.PATIENT[0].PID, SIU.PATIENT[0].PD1);
+  var Patient : PID_PD1_Patient(SIU.PATIENT[0].PID, SIU.PATIENT[0].PD1, messageType, SIU.MSH);
   var Patient.contact[] (if SIU.NK1) : NK1_Contact(SIU.NK1[]);
-  var Encounter : PV1_DG1_Encounter(SIU.PATIENT[0].PV1, "", Patient, "");
-  var location : Parse_Location(SIU.RESOURCES[0].LOCATION_RESOURCE[0].AIL);
-  var serviceRequest : Parse_ServiceRequest(SIU.RESOURCES[0].SERVICE[0].AIS, Encounter.id, Patient.id);
-  var Appointment : Parse_Appointment(SIU.SCH, location, Patient, serviceRequest);
+  var Encounter : PV1_DG1_Encounter(SIU.PATIENT[0].PV1, "", Patient, "", messageType, SIU.MSH);
+  var location : Parse_Location(SIU.RESOURCES[0].LOCATION_RESOURCE[0].AIL, messageType, SIU.MSH);
+  var serviceRequest : Parse_ServiceRequest(SIU.RESOURCES[0].SERVICE[0].AIS, Encounter.id, Patient.id, messageType, SIU.MSH);
+  var Appointment : Parse_Appointment(SIU.SCH, location, Patient, serviceRequest, messageType, SIU.MSH);
 
   out Resources : Encounter;
   out Resources : Patient;
   out Resources : Appointment;
-  out Resources : PID_Account(SIU.PATIENT[0].PID.18, Patient);
+  out Resources : PID_Account(SIU.PATIENT[0].PID.18, Patient, messageType, SIU.MSH);
 }
 
-
-
 def SIU_S12(SIU_S12) {
-$this : Transform_SIU(SIU_S12);
+  $this : Transform_SIU(SIU_S12);
 }
