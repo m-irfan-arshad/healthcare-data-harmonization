@@ -130,11 +130,11 @@ def Convert_DateTime(required str) {
 //   Provenance: https://www.hl7.org/fhir/provenance.html
 //   Device: https://www.hl7.org/fhir/device.html
 //
-def MSH_Provenance(required MSH, messageType) {
+def MSH_Provenance(required MSH, messageType, sendingOrganization) {
   // Provenance.agent is required https://www.hl7.org/fhir/provenance-definitions.html#Provenance.agent
   if (MSH.3 or MSH.4) {
-    agent[] (if MSH.3): Build_Agent("assembler", "http://terminology.hl7.org/CodeSystem/provenance-participant-type", Output_Resource(HD_Device(MSH.3, messageType, MSH)));
-    agent[] (if MSH.4): Build_Agent("author", "http://terminology.hl7.org/CodeSystem/provenance-participant-type", Output_Resource(HD_Organization(MSH.4, messageType, MSH)));
+    agent[] (if MSH.3): Build_Agent("assembler", "http://terminology.hl7.org/CodeSystem/provenance-participant-type", Output_Resource(HD_Device(MSH.3, messageType, MSH, sendingOrganization)));
+    agent[] (if MSH.4): Build_Agent("author", "http://terminology.hl7.org/CodeSystem/provenance-participant-type", Output_Resource(HD_Organization(MSH.4, messageType, MSH, sendingOrganization)));
     recorded : Convert_Instant(MSH.7);
     id : $UUID();
     resourceType : "Provenance";
@@ -151,8 +151,8 @@ def MSH_Provenance(required MSH, messageType) {
 //   Provenance: https://www.hl7.org/fhir/provenance.html
 //   Device: https://www.hl7.org/fhir/device.html
 //
-def HD_Provenance (required HD, MSH_7, MessageHeader, messageType, MSH) {
-  agent[0].who : Build_Reference(Output_Resource(HD_Device(HD, messageType, MSH)));
+def HD_Provenance (required HD, MSH_7, MessageHeader, messageType, MSH, sendingOrganization) {
+  agent[0].who : Build_Reference(Output_Resource(HD_Device(HD, messageType, MSH, sendingOrganization)));
   recorded : Convert_Instant(MSH_7);
   target[0]: Build_Reference(MessageHeader);
   id : $UUID();
@@ -167,9 +167,9 @@ def HD_Provenance (required HD, MSH_7, MessageHeader, messageType, MSH) {
 // Output(s):
 //   Bundle: https://www.hl7.org/fhir/bundle.html
 //
-def MSH_Bundle (MSH, messageType) {
+def MSH_Bundle (MSH, messageType, sendingOrganization) {
   timestamp : Convert_Instant(MSH.7);
-  identifier: Source_Identifier(messageType, MSH);
+  identifier: Source_Identifier(messageType, MSH, sendingOrganization);
 }
 
 // Description: Constructs a MessageDefinition resource
@@ -194,7 +194,7 @@ def MSG_MessageDefinition (required MSG) {
 // Output(s):
 //   Device Resource : https://www.hl7.org/fhir/device.html
 //
-def HD_Device (required HD, messageType, MSH) {
+def HD_Device (required HD, messageType, MSH, sendingOrganization) {
   if (HD.1) {
     identifier[] : Build_Identifier(HD.1, "", "");
   }
@@ -202,7 +202,7 @@ def HD_Device (required HD, messageType, MSH) {
     identifier[] : Build_Identifier(HD.2, HD.3, HD.3);
   }
   id : $UUID();
-  identifier[] : Source_Identifier(messageType, MSH);
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   resourceType : "Device";
 }
 
@@ -214,11 +214,13 @@ def HD_Device (required HD, messageType, MSH) {
 // Output(s):
 //   Organization Resource : https://www.hl7.org/fhir/organization.html
 //
-def HD_Organization (required HD, messageType, MSH) {
+def HD_Organization (required HD, messageType, MSH, sendingOrganization) {
   identifier[] : Build_Identifier(HD.1, "", "");
   identifier[] : Build_Identifier(HD.2, HD.3, HD.3);
   id : $UUID();
-  identifier[] : Source_Identifier(messageType, MSH);
+  if (sendingOrganization and MSH and messageType) {
+    identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
+  }
   resourceType : "Organization";
 }
 
@@ -247,8 +249,8 @@ def Build_Identifier (varValue, varType, varID) {
 // Output(s):
 //   Organization Resource : https://www.hl7.org/fhir/organization.html
 //
-def HD_CC_Organization (required HD,CC, messageType, MSH) {
- $this: HD_Organization(HD, messageType, MSH);
+def HD_CC_Organization (required HD,CC, messageType, MSH, sendingOrganization) {
+ $this: HD_Organization(HD, messageType, MSH, sendingOrganization);
   address[].country : CC;
 }
 
@@ -273,7 +275,7 @@ def ID_CodeableConcept (required ID) {
 // Output(s):
 //   Organization Resource : https://www.hl7.org/fhir/organization.html
 //
-def XON_Organization(required XON, messageType, MSH) {
+def XON_Organization(required XON, messageType, MSH, sendingOrganization) {
   name : XON.1;
   if (XON.3) {
     identifier[0].value : XON.3;
@@ -283,7 +285,9 @@ def XON_Organization(required XON, messageType, MSH) {
   identifier[0].type.coding[0].code : XON.7;
   identifier[0].type.coding[0].system : "http://terminology.hl7.org/CodeSystem/v2-0203";
   id : $UUID();
-  identifier[] : Source_Identifier(messageType, MSH);
+  if (sendingOrganization and MSH and messageType) {
+    identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
+  }
   resourceType : "Organization";
 }
 
@@ -542,7 +546,7 @@ def XPN_HumanName(XPN) {
 // Output(s):
 //   Patient.contact: https://www.hl7.org/fhir/patient-definitions.html#Patient.contact
 //
-def NK1_Contact(required NK1) {
+def NK1_Contact(required NK1, messageType, MSH, sendingOrganization) {
   name : XPN_HumanName(NK1.2[0]);
   address : XAD_Address(NK1.4[0]);
   telecom[] : XTN_ContactPoint(NK1.5[], "home");
@@ -551,7 +555,7 @@ def NK1_Contact(required NK1) {
   relationship[] (if relationshipCC) : Convert_Terminology(relationshipCC.coding[0].code, "HL70063", "Relationship");
   period.start : Convert_DateTime(NK1.8);
   period.end : Convert_DateTime(NK1.9);
-  var Organization : XON_Organization(NK1.13[0]);
+  var Organization : XON_Organization(NK1.13[0], messageType, MSH, sendingOrganization);
   var Organization.contact[] (if Organization): XPN_XTN_XAD_OrganizationContact(NK1.30, NK1.31, NK1.32);
   organization :  Build_Reference(Output_Resource(Organization));
   gender : Convert_TerminologyCode(CWE_Code(NK1.14), "HL70001", "Gender");
@@ -584,15 +588,15 @@ def XPN_XTN_XAD_OrganizationContact(XPN, XTN, XAD) {
 //   Encouter.participant datatype : https://www.hl7.org/fhir/encounter-definitions.html#Encounter.participant
 //   Practitioner: https://www.hl7.org/fhir/practitioner.html
 //
-def Build_Participant (required XCN, varCode, varSystem, varDisplay, messageType, MSH) {
-  individual : Build_Reference(Output_Resource(XCN_Practitioner(XCN, messageType, MSH)));
+def Build_Participant (required XCN, varCode, varSystem, varDisplay, messageType, MSH, sendingOrganization) {
+  individual : Build_Reference(Output_Resource(XCN_Practitioner(XCN, messageType, MSH, sendingOrganization)));
   type[0].coding[0].code : varCode;
   type[0].coding[0].system : varSystem;
   type[0].coding[0].display : varDisplay;
 }
 
-def Build_Practitioner (required XCN, messageType, MSH) {
-  actor : Build_Reference(Output_Resource(XCN_Practitioner(XCN, messageType, MSH)));
+def Build_Practitioner (required XCN, messageType, MSH, sendingOrganization) {
+  actor : Build_Reference(Output_Resource(XCN_Practitioner(XCN, messageType, MSH, sendingOrganization)));
    status : "tentative";
 }
 
@@ -615,7 +619,7 @@ def Build_Patient(Patient)
 // Output(s):
 //   Practitioner Resource : https://www.hl7.org/fhir/practitioner.html
 //
-def XCN_Practitioner(required XCN, messageType, MSH) {
+def XCN_Practitioner(required XCN, messageType, MSH, sendingOrganization) {
   identifier[0].value : XCN.1;
   name[0].family : FN_Family(XCN.2);
   name[0].given[] : XCN.3;
@@ -632,8 +636,8 @@ def XCN_Practitioner(required XCN, messageType, MSH) {
   name[0].period.end : Convert_DateTime(XCN.20);
   name[0].suffix[] : XCN.21;
   id : $UUID();
-  if (messageType and MSH) {
-    identifier[] : Source_Identifier(messageType, MSH);
+  if (messageType and MSH and sendingOrganization) {
+    identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   }
   resourceType : "Practitioner";
 }
@@ -647,7 +651,7 @@ def XCN_Practitioner(required XCN, messageType, MSH) {
 // Output(s):
 //   Location Resource : https://www.hl7.org/fhir/location.html
 //
-def HD_Location(HD, segN, messageType, MSH) {
+def HD_Location(HD, segN, messageType, MSH, sendingOrganization) {
   name : HD.1;
   if (HD.3 = "ISO" or HD.3 = "UUID") {
     identifier[].value : HD.2;
@@ -673,7 +677,7 @@ def HD_Location(HD, segN, messageType, MSH) {
   }
   physicalType.coding[0].system : "http://terminology.hl7.org/CodeSystem/location-physical-type";    //Code System to define Location Physical Type: https://www.hl7.org/fhir/codesystem-location-physical-type.html
   id : $UUID();
-  identifier[] : Source_Identifier(messageType, MSH);
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   resourceType : "Location";
 }
 
@@ -686,13 +690,13 @@ def HD_Location(HD, segN, messageType, MSH) {
 // Output(s):
 //   Location Resource : https://www.hl7.org/fhir/location.html
 //
-def PL_Location (required PL,Status, messageType, MSH) {
-  var facility : HD_Location(PL.4, "PL.4", messageType, MSH);
-  var building : HD_Location(PL.7, "PL.7", messageType, MSH);
-  var floor : HD_Location(PL.8, "PL.8", messageType, MSH);
-  var pointOfCare : HD_Location(PL.1, "PL.1", messageType, MSH);
-  var room : HD_Location(PL.2, "PL.2", messageType, MSH);
-  var bed : HD_Location(PL.3, "PL.3", messageType, MSH);
+def PL_Location (required PL,Status, messageType, MSH, sendingOrganization) {
+  var facility : HD_Location(PL.4, "PL.4", messageType, MSH, sendingOrganization);
+  var building : HD_Location(PL.7, "PL.7", messageType, MSH, sendingOrganization);
+  var floor : HD_Location(PL.8, "PL.8", messageType, MSH, sendingOrganization);
+  var pointOfCare : HD_Location(PL.1, "PL.1", messageType, MSH, sendingOrganization);
+  var room : HD_Location(PL.2, "PL.2", messageType, MSH, sendingOrganization);
+  var bed : HD_Location(PL.3, "PL.3", messageType, MSH, sendingOrganization);
 
   var pointOfCare.partOf : Build_Reference(building);
   var room.partOf : Build_Reference(pointOfCare);
@@ -1181,12 +1185,12 @@ def HD_MessageHeaderEndpoint(HD) {
 // Output(s):
 //   MessageHeader.destination : https://www.hl7.org/fhir/messageheader-definitions.html#MessageHeader.destination
 //
-def HD_MessageHeaderDestination(required HD, MSH6, MSH23, messageType, MSH) {
+def HD_MessageHeaderDestination(required HD, MSH6, MSH23, messageType, MSH, sendingOrganization) {
   $this : HD_MessageHeaderEndpoint(HD);
   if (~MSH23) {
-     receiver : Build_Reference(Output_Resource(HD_Organization(MSH6, messageType, MSH)));
+     receiver : Build_Reference(Output_Resource(HD_Organization(MSH6, messageType, MSH, sendingOrganization)));
   } else {
-     receiver : Build_Reference(Output_Resource(XON_Organization(MSH23, messageType, MSH)));
+     receiver : Build_Reference(Output_Resource(XON_Organization(MSH23, messageType, MSH, sendingOrganization)));
   }
 }
 
@@ -1215,12 +1219,13 @@ def Build_Agent(Code, System, required Who) {
 // Output(s):
 //   Identifier datatype : https://www.hl7.org/fhir/datatypes.html#Identifier
 //
-def Source_Identifier(messageType, MSH) {
+def Source_Identifier(messageType, MSH, sendingOrganization) {
   use : "official";
   type.text : messageType;
   system : "Medtel.com";
   period.start : Convert_DateTime(MSH.7);
   value : $StrCat("https://storage.cloud.google.com/mirth-hl7/", MSH.10, ".json");
-  // assigner : Build_Reference(Organization);
-  assigner : MSH.4.1;
+  if (sendingOrganization) {
+    assigner : Build_Reference(sendingOrganization);
+  }
 }
