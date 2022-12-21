@@ -24,7 +24,7 @@
 //
 def Transform_ADT(required ADT) {
   var messageType : "ADT";
-  var sendingOrganization (if ADT.MSH.4): Output_Resource(HD_Organization(ADT.MSH.4, "", "", ""));
+  var sendingOrganization : Output_Resource(HD_Organization(ADT.MSH.4, messageType, ADT.MSH, ""));
   var MessageHeader : MSH_MessageHeader(ADT.MSH, messageType, sendingOrganization);
   out Resources : MessageHeader;
   out Resources : HD_Provenance(ADT.MSH.3, ADT.MSH.7, MessageHeader, messageType, ADT.MSH, sendingOrganization);
@@ -224,15 +224,13 @@ def ADT_A28(ADT_A28) {
 //   Specimen : https://hl7.org/fhir/specimen.html
 //
 def ORU_R01(ORU_R01) {
-  var messageType : "ORU";
-  var sendingOrganization : HD_Organization(ORU_R01.MSH.4, "", "", "");
-  var MessageHeader : MSH_MessageHeader(ORU_R01.MSH, messageType, sendingOrganization);
+  var MessageHeader : MSH_MessageHeader(ORU_R01.MSH);
   out Resources : MessageHeader;
-  out Resources : HD_Provenance(ORU_R01.MSH.3, ORU_R01.MSH.7, MessageHeader, messageType, ORU_R01.MSH, sendingOrganization);
-  root Bundle : MSH_Bundle(ORU_R01.MSH, messageType, sendingOrganization);
-  root Provenance : MSH_Provenance(ORU_R01.MSH,  messageType, sendingOrganization);
+  out Resources : HD_Provenance(ORU_R01.MSH.3, ORU_R01.MSH.7, MessageHeader);
+  root Bundle : MSH_Bundle(ORU_R01.MSH.7, ORU_R01.MSH.10);
+  root Provenance : MSH_Provenance(ORU_R01.MSH);
 
-  $this : Parse_PATIENT_RESULT(ORU_R01.PATIENT_RESULT[], messageType, ORU_R01.MSH, sendingOrganization);
+  $this : Parse_PATIENT_RESULT(ORU_R01.PATIENT_RESULT[]);
 }
 
 // Description: Define OML_O21 HL7v2 (version 2.9) to FHIR R4 transformation
@@ -259,15 +257,13 @@ def ORU_R01(ORU_R01) {
 //   Specimen : https://hl7.org/fhir/specimen.html
 //
 def OML_O21(OML_O21) {
-  var messageType : "OML";
-  var sendingOrganization : HD_Organization(OML_O21.MSH.4, "", "", "");
-  var MessageHeader : MSH_MessageHeader(OML_O21.MSH, messageType, sendingOrganization);
+  var MessageHeader : MSH_MessageHeader(OML_O21.MSH);
   out Resources : MessageHeader;
-  out Resources : HD_Provenance(OML_O21.MSH.3, OML_O21.MSH.7, MessageHeader, messageType, OML_O21.MSH, sendingOrganization);
-  root Bundle : MSH_Bundle(OML_O21.MSH, messageType, sendingOrganization);
-  root Provenance : MSH_Provenance(OML_O21.MSH, messageType, sendingOrganization);
+  out Resources : HD_Provenance(OML_O21.MSH.3, OML_O21.MSH.7, MessageHeader);
+  root Bundle : MSH_Bundle(OML_O21.MSH.7, OML_O21.MSH.10);
+  root Provenance : MSH_Provenance(OML_O21.MSH);
 
-  var Patient : PID_PD1_Patient(OML_O21.PATIENT.PID, OML_O21.PATIENT.PD1, messageType, OML_O21.MSH, sendingOrganization);
+  var Patient : PID_PD1_Patient(OML_O21.PATIENT.PID, OML_O21.PATIENT.PD1);
   out Resources : Patient;
   out Resources : PID_Account(OML_O21.PATIENT.PID.18, Patient);
 
@@ -279,7 +275,7 @@ def OML_O21(OML_O21) {
 
   out Resources : AL1_AllergyIntolerance(OML_O21.PATIENT.AL1, Patient);
 
-  out Resources : OBX_Observation(OML_O21.ORDER[*].OBSERVATION_REQUEST.OBSERVATION[*].OBX[], Patient, messageType, OML_O21.MSH, sendingOrganization);
+  out Resources : OBX_Observation(OML_O21.ORDER[*].OBSERVATION_REQUEST.OBSERVATION[*].OBX[], Patient);
 
   var DiagnosticReport : OBR_ORC_DiagnosticReport(OML_O21.ORDER[*].OBSERVATION_REQUEST.OBR[], OML_O21.ORDER[*].ORC[], Patient)
   out Resources : DiagnosticReport;
@@ -309,27 +305,25 @@ def OML_O21(OML_O21) {
 //   Specimen : https://hl7.org/fhir/specimen.html
 //
 def ORM_O01(ORM_O01) {
-  var messageType : "ORM";
-  var sendingOrganization : HD_Organization(ORM_O01.MSH.4, "", "", "");
-  var MessageHeader : MSH_MessageHeader(ORM_O01.MSH, messageType, sendingOrganization);
+  var MessageHeader : MSH_MessageHeader(ORM_O01.MSH);
   out Resources : MessageHeader;
-  out Resources : HD_Provenance(ORM_O01.MSH.3, ORM_O01.MSH.7, MessageHeader, messageType, ORM_O01.MSH, sendingOrganization);
-  root Bundle : MSH_Bundle(ORM_O01.MSH, messageType, sendingOrganization);
-  root Provenance : MSH_Provenance(ORM_O01.MSH, messageType, sendingOrganization);
+  out Resources : HD_Provenance(ORM_O01.MSH.3, ORM_O01.MSH.7, MessageHeader);
+  root Bundle : MSH_Bundle(ORM_O01.MSH.7, ORM_O01.MSH.10);
+  root Provenance : MSH_Provenance(ORM_O01.MSH);
 
-  var Patient : PID_PD1_Patient(ORM_O01.PATIENT.PID, ORM_O01.PATIENT.PD1, messageType, ORM_O01.MSH, sendingOrganization);
+  var Patient : PID_PD1_Patient(ORM_O01.PATIENT.PID, ORM_O01.PATIENT.PD1);
   out Resources : Patient;
   out Resources : PID_Account(ORM_O01.PATIENT.PID.18, Patient);
 
-  var Condition : DG1_Condition(ORM_O01.ORDER[*].ORDER_DETAIL.DG1[*][], Patient, messageType, ORM_O01.MSH, sendingOrganization);
+  var Condition : DG1_Condition(ORM_O01.ORDER[*].ORDER_DETAIL.DG1[*][], Patient);
   out Resources : Condition;
 
-  var Encounter : PV1_DG1_Encounter(ORM_O01.PATIENT.PATIENT_VISIT.PV1, ORM_O01.ORDER[*].ORDER_DETAIL.DG1[*], Patient, Condition, messageType, ORM_O01.MSH, sendingOrganization);
+  var Encounter : PV1_DG1_Encounter(ORM_O01.PATIENT.PATIENT_VISIT.PV1, ORM_O01.ORDER[*].ORDER_DETAIL.DG1[*], Patient, Condition);
   out Resources : Encounter;
 
   out Resources : AL1_AllergyIntolerance(ORM_O01.PATIENT.AL1, Patient);
 
-  out Resources : OBX_Observation(ORM_O01.ORDER[*].ORDER_DETAIL.OBSERVATION[*].OBX[], Patient, messageType, ORM_O01.MSH, sendingOrganization);
+  out Resources : OBX_Observation(ORM_O01.ORDER[*].ORDER_DETAIL.OBSERVATION[*].OBX[], Patient);
 
   var DiagnosticReport : OBR_ORC_DiagnosticReport(ORM_O01.ORDER[*].ORDER_DETAIL.CHOICE.OBR[], ORM_O01.ORDER[*].ORC[], Patient)
   out Resources : DiagnosticReport;
@@ -359,26 +353,25 @@ def ORM_O01(ORM_O01) {
 //   Specimen : https://hl7.org/fhir/specimen.html
 //
 def Transform_RDE(RDE) {
-  var messageType : "RDE";
-  var MessageHeader : MSH_MessageHeader(RDE.MSH, messageType, "");
+  var MessageHeader : MSH_MessageHeader(RDE.MSH);
   out Resources : MessageHeader;
-  out Resources : HD_Provenance(RDE.MSH.3, RDE.MSH.7, MessageHeader, messageType, RDE.MSH, "");
-  root Bundle : MSH_Bundle(RDE.MSH, messageType, "");
+  out Resources : HD_Provenance(RDE.MSH.3, RDE.MSH.7, MessageHeader);
+  root Bundle : MSH_Bundle(RDE.MSH.7, RDE.MSH.10);
   root Provenance : MSH_Provenance(RDE.MSH);
 
-  var Patient : PID_PD1_Patient(RDE.PATIENT.PID, RDE.PATIENT.PD1, messageType, RDE.MSH, "");
+  var Patient : PID_PD1_Patient(RDE.PATIENT.PID, RDE.PATIENT.PD1);
   out Resources : Patient;
-  out Resources : PID_Account(RDE.PATIENT.PID.18, Patient, messageType, RDE.MSH, "");
+  out Resources : PID_Account(RDE.PATIENT.PID.18, Patient);
 
   var Condition : DG1_Condition(RDE.ORDER[*].ORDER_DETAIL.DG1[*][], Patient);
   out Resources : Condition;
 
-  var Encounter : PV1_DG1_Encounter(RDE.PATIENT.PATIENT_VISIT.PV1, RDE.ORDER[*].ORDER_DETAIL.DG1[*], Patient, Condition, messageType, RDE.MSH, "");
+  var Encounter : PV1_DG1_Encounter(RDE.PATIENT.PATIENT_VISIT.PV1, RDE.ORDER[*].ORDER_DETAIL.DG1[*], Patient, Condition);
   out Resources : Encounter;
 
-  out Resources : AL1_AllergyIntolerance(RDE.PATIENT.AL1[], Patient, messageType, RDE.MSH, "");
+  out Resources : AL1_AllergyIntolerance(RDE.PATIENT.AL1[], Patient);
 
-  out Resources : OBX_Observation(RDE.ORDER[*].OBSERVATION[*].OBX[], Patient, messageType, RDE.MSH, "");
+  out Resources : OBX_Observation(RDE.ORDER[*].OBSERVATION[*].OBX[], Patient);
 
   var DiagnosticReport : OBR_ORC_DiagnosticReport(RDE.ORDER[*].ORDER_DETAIL.CHOICE.OBR[], RDE.ORDER[*].ORC[], Patient)
   out Resources : DiagnosticReport;
@@ -441,7 +434,7 @@ def RDE_O11(RDE_O11) {
 
 def Transform_SIU(required SIU) {
   var messageType : "SIU";
-  var sendingOrganization : HD_Organization(SIU.MSH.4, "", "", "");
+  var sendingOrganization : Output_Resource(HD_Organization(SIU.MSH.4, messageType, SIU.MSH, ""));
   var MessageHeader : MSH_MessageHeader(SIU.MSH, messageType, sendingOrganization);
   out Resources : MessageHeader;
   out Resources : HD_Provenance(SIU.MSH.3, SIU.MSH.7, MessageHeader, messageType, SIU.MSH, sendingOrganization);
