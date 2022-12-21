@@ -24,7 +24,7 @@
 //
 def Transform_ADT(required ADT) {
   var messageType : "ADT";
-  var sendingOrganization : HD_Organization(ADT.MSH.4, "", "", "");
+  var sendingOrganization (if ADT.MSH.4): Output_Resource(HD_Organization(ADT.MSH.4, "", "", ""));
   var MessageHeader : MSH_MessageHeader(ADT.MSH, messageType, sendingOrganization);
   out Resources : MessageHeader;
   out Resources : HD_Provenance(ADT.MSH.3, ADT.MSH.7, MessageHeader, messageType, ADT.MSH, sendingOrganization);
@@ -49,7 +49,9 @@ def Transform_ADT(required ADT) {
 
   out Resources : OBX_Observation(ADT.OBX[], Patient, messageType, ADT.MSH, sendingOrganization);
 
-  out Resources : Coverage_Coverage(ADT.INSURANCE[0], Patient, Encounter, messageType, ADT.MSH, sendingOrganization);
+  if ($IsNotNil(ADT.INSURANCE)) {
+    out Resources : Coverage_Coverage(ADT.INSURANCE[0], Patient, Encounter, messageType, ADT.MSH, sendingOrganization);
+  }
 
   out Resources : PR1_Procedure(ADT.PR1[0], Patient, Encounter, messageType, ADT.MSH, sendingOrganization)
 }
