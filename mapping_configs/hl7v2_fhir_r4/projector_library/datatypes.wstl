@@ -134,7 +134,7 @@ def MSH_Provenance(required MSH, messageType, sendingOrganization) {
   // Provenance.agent is required https://www.hl7.org/fhir/provenance-definitions.html#Provenance.agent
   if (MSH.3 or MSH.4) {
     agent[] (if MSH.3): Build_Agent("assembler", "http://terminology.hl7.org/CodeSystem/provenance-participant-type", Output_Resource(HD_Device(MSH.3, messageType, MSH, sendingOrganization)));
-    agent[] (if MSH.4): Build_Agent("author", "http://terminology.hl7.org/CodeSystem/provenance-participant-type", Output_Resource(HD_Organization(MSH.4, messageType, MSH, sendingOrganization)));
+    agent[] (if MSH.4): Build_Agent("author", "http://terminology.hl7.org/CodeSystem/provenance-participant-type", sendingOrganization);
     recorded : Convert_Instant(MSH.7);
     id : $UUID();
     resourceType : "Provenance";
@@ -218,7 +218,7 @@ def HD_Organization (required HD, messageType, MSH, sendingOrganization) {
   identifier[] : Build_Identifier(HD.1, "", "");
   identifier[] : Build_Identifier(HD.2, HD.3, HD.3);
   id : $UUID();
-  if (sendingOrganization and MSH and messageType) {
+  if (MSH and messageType) {
     identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   }
   resourceType : "Organization";
@@ -250,7 +250,7 @@ def Build_Identifier (varValue, varType, varID) {
 //   Organization Resource : https://www.hl7.org/fhir/organization.html
 //
 def HD_CC_Organization (required HD,CC, messageType, MSH, sendingOrganization) {
- $this: HD_Organization(HD, messageType, MSH, sendingOrganization);
+ $this: sendingOrganization;
   address[].country : CC;
 }
 
@@ -1225,7 +1225,7 @@ def Source_Identifier(messageType, MSH, sendingOrganization) {
   system : "Medtel.com";
   period.start : Convert_DateTime(MSH.7);
   value : $StrCat("https://storage.cloud.google.com/mirth-hl7/", MSH.10, ".json");
-  if (sendingOrganization) {
+  if ($IsNotNil(sendingOrganization)) {
     assigner : Build_Reference(sendingOrganization);
   }
 }

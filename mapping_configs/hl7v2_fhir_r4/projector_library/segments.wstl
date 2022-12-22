@@ -13,7 +13,7 @@ def MSH_MessageHeader (required MSH, messageType, sendingOrganization) {
   } else {
     source : HD_MessageHeaderEndpoint(MSH.24);
   }
-  sender : Build_Reference(Output_Resource(HD_CC_Organization(MSH.4, MSH.17, messageType, MSH, sendingOrganization)));
+  sender : Build_Reference(HD_CC_Organization(MSH.4, MSH.17, messageType, MSH, sendingOrganization));
   if (~MSH.25) {
     destination[] : HD_MessageHeaderDestination(MSH.5, MSH.6, MSH.23, messageType, MSH, sendingOrganization);
   } else {
