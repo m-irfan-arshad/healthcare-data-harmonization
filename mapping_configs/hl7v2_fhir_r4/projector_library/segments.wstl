@@ -7,17 +7,17 @@
 //   MessageHeader: https://www.hl7.org/fhir/messageheader.html
 //   Organization: https://www.hl7.org/fhir/organization.html
 //
-def MSH_MessageHeader (required MSH) {
+def MSH_MessageHeader (required MSH, messageType, sendingOrganization) {
   if (~MSH.24) {
     source : HD_MessageHeaderEndpoint(MSH.3);
   } else {
     source : HD_MessageHeaderEndpoint(MSH.24);
   }
-  sender : Build_Reference(Output_Resource(HD_CC_Organization(MSH.4, MSH.17)));
+  sender : Build_Reference(HD_CC_Organization(MSH.4, MSH.17, messageType, MSH, sendingOrganization));
   if (~MSH.25) {
-    destination[] : HD_MessageHeaderDestination(MSH.5, MSH.6, MSH.23);
+    destination[] : HD_MessageHeaderDestination(MSH.5, MSH.6, MSH.23, messageType, MSH, sendingOrganization);
   } else {
-    destination[] : HD_MessageHeaderDestination(MSH.25, MSH.6, MSH.23);
+    destination[] : HD_MessageHeaderDestination(MSH.25, MSH.6, MSH.23, messageType, MSH, sendingOrganization);
   }
   meta.security[0].code: MSH.8;
   eventCoding.code : MSH.9.2
@@ -28,7 +28,7 @@ def MSH_MessageHeader (required MSH) {
   meta.tag[1].code : MSH.11.2;
   meta.tag[1].system : "http://terminology.hl7.org/CodeSystem/v2-0207";
   language : CWE_Code(MSH.19);
-  responsible : Build_Reference(Output_Resource(XON_Organization(MSH.22)));
+  responsible : Build_Reference(Output_Resource(XON_Organization(MSH.22, messageType, MSH, sendingOrganization)));
   id : $UUID();
   resourceType : "MessageHeader";
 }
@@ -41,14 +41,14 @@ def MSH_MessageHeader (required MSH) {
 // Output(s):
 //   Patient: https://www.hl7.org/fhir/Appointment
 //
-def Parse_Appointment(required SCH, AIL, Patient, ServiceRequest) {
+def Parse_Appointment(required SCH, AIL, Patient, ServiceRequest, messageType, MSH, sendingOrganization) {
 
   start :  SCH.11[0].4;
     end :  SCH.11[0].5;
   reasonCode : CWE_Code(SCH.7);
   appointmentType : CWE_Code(SCH.8);
   status : SCH.25.3;
-  participant[] : Build_Practitioner(SCH.20[]);
+  participant[] : Build_Practitioner(SCH.20[], messageType, MSH, sendingOrganization);
   participant[] : Build_Location(AIL);
   participant[] : Build_Patient(Patient);
 
@@ -56,9 +56,10 @@ def Parse_Appointment(required SCH, AIL, Patient, ServiceRequest) {
 
   id : $UUID();
   resourceType : "Appointment";
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
 }
 
-def Parse_ServiceRequest(AIS, eId, pId)
+def Parse_ServiceRequest(AIS, eId, pId, messageType, MSH, sendingOrganization)
 {
   id: $UUID();
   resourceType: "ServiceRequest";
@@ -68,14 +69,16 @@ def Parse_ServiceRequest(AIS, eId, pId)
   intent: "filler-order";
   subject.reference: $StrCat("Patient/", pId);
   encounter.reference: $StrCat("Encounter/", eId);
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
 }
 
-def Parse_Location(AIL)
+def Parse_Location(AIL, messageType, MSH, sendingOrganization)
 {
   id: $UUID();
   resourceType: "Location";
   room: AIL.3[0].2.1;
   location: AIL.3[0].4.1;
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
 }
 
 // Description: Constructs a FHIR R4 Patient Resource and its related resources based on V2 PID & PD1 Segments
@@ -89,7 +92,7 @@ def Parse_Location(AIL)
 //   Organization: https://www.hl7.org/fhir/organization.html
 //   Practitioner: https://www.hl7.org/fhir/practitioner.html
 //
-def PID_PD1_Patient(required PID, PD1) {
+def PID_PD1_Patient(required PID, PD1, messageType, MSH, sendingOrganization) {
   identifier[] : CX_Identifier(PID.2);
   identifier[] : CX_Identifier(PID.3[]);
   identifier[] : CX_Identifier(PID.4[]);
@@ -104,7 +107,7 @@ def PID_PD1_Patient(required PID, PD1) {
 // TODO(): Uncomment below
 //  communication[0].preferred : true;
 //TODO(): Define Concept Map
-  communication[0].language : CWE_CodeableConcept(PID.15);
+  communication[].language : CWE_CodeableConcept(PID.15);
   maritalStatus : CWE_CodeableConcept(PID.16);
   identifier[] : ST_Identifier(PID.19);
   identifier[] : DLN_Identifier(PID.20, "DL");
@@ -119,15 +122,16 @@ def PID_PD1_Patient(required PID, PD1) {
   meta.lastUpdated : Convert_DateTime(PID.33);
   telecom[] : XTN_ContactPoint(PID.40[], "home");
   if ($Type(PD1) = "array") {
-    generalPractitioner[] : Build_Reference(Output_Resource[](XON_Organization[](PD1[0].3[])));
-    generalPractitioner[] : Build_Reference(Output_Resource[](XCN_Practitioner[](PD1[0].4[])));
+    generalPractitioner[] : Build_Reference(Output_Resource[](XON_Organization[](PD1[0].3[], messageType, MSH, sendingOrganization)));
+    generalPractitioner[] : Build_Reference(Output_Resource[](XCN_Practitioner[](PD1[0].4[], messageType, MSH, sendingOrganization)));
   } else {
-    generalPractitioner[] : Build_Reference(Output_Resource[](XON_Organization[](PD1.3[])));
-    generalPractitioner[] : Build_Reference(Output_Resource[](XCN_Practitioner[](PD1.4[])));
+    generalPractitioner[] : Build_Reference(Output_Resource[](XON_Organization[](PD1.3[], messageType, MSH, sendingOrganization)));
+    generalPractitioner[] : Build_Reference(Output_Resource[](XCN_Practitioner[](PD1.4[], messageType, MSH, sendingOrganization)));
   }
   active : true;
   id : PatientID(PID);
   resourceType : "Patient";
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
 }
 
 // Description: Constructs a FHIR R4 Accout Resource based on V2 PID-18 Segment and Patient Resource
@@ -139,8 +143,9 @@ def PID_PD1_Patient(required PID, PD1) {
 // Output(s):
 //   Account: https://www.hl7.org/fhir/account.html
 //
-def PID_Account(required PID_18, Patient) {
+def PID_Account(required PID_18, Patient, messageType, MSH, sendingOrganization) {
   identifier[] : CX_Identifier(PID_18);
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   subject[] : Build_Reference(Patient);
   status : "active";
   id : $UUID();
@@ -156,7 +161,7 @@ def PID_Account(required PID_18, Patient) {
 // Output(s):
 //   RelatedPerson: https://www.hl7.org/fhir/relatedperson.html
 //
-def NK1_RelatedPerson(required NK1, Patient) {
+def NK1_RelatedPerson(required NK1, Patient, messageType, MSH, sendingOrganization) {
   name[] : XPN_HumanName(NK1.2[]);
   var relationshipCC : CWE_CodeableConcept(NK1.3);
   relationship[] (if relationshipCC) : Convert_Terminology(relationshipCC.coding[0].code, "HL70063", "Relationship");
@@ -176,6 +181,7 @@ def NK1_RelatedPerson(required NK1, Patient) {
   address[] : XAD_Address(NK1.32[]);
   identifier[] : CX_Identifier(NK1.33[]);
   identifier[] : ST_Identifier(NK1.37);
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   telecom[] : XTN_ContactPoint(NK1.40, "home");
   telecom[] : XTN_ContactPoint(NK1.41, "work");
   patient : Build_Reference(Patient);
@@ -193,13 +199,14 @@ def NK1_RelatedPerson(required NK1, Patient) {
 //   Condition: https://www.hl7.org/fhir/condition.html
 //   Practitioner: https://www.hl7.org/fhir/practitioner.html
 //
-def DG1_Condition(required DG1, Patient) {
+def DG1_Condition(required DG1, Patient, messageType, MSH, sendingOrganization) {
   code : CWE_CodeableConcept(DG1.3);
   code.text : DG1.4;
   onsetDateTime : Convert_DateTime(DG1.5);
-  asserter : Build_Reference(Output_Resource(XCN_Practitioner(DG1.16[0])));
+  asserter : Build_Reference(Output_Resource(XCN_Practitioner(DG1.16[0], messageType, MSH, sendingOrganization)));
   recordedDate : Convert_DateTime(DG1.19);
   identifier[] : EI_Identifier(DG1.20, "", "");
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   verificationStatus.coding[0].code : "entered-in-error";
   verificationStatus.coding[0].system : "http://terminology.hl7.org/CodeSystem/condition-ver-status";
   subject : Build_Reference(Patient);
@@ -222,7 +229,7 @@ def DG1_Condition(required DG1, Patient) {
 //   Location: https://www.hl7.org/fhir/location.html
 //   EpisodeOfCare: https://www.hl7.org/fhir/episodeofcare.html
 //
-def PV1_DG1_Encounter(required PVone, DG1, Patient, Condition) {
+def PV1_DG1_Encounter(required PVone, DG1, Patient, Condition, messageType, MSH, sendingOrganization) {
   if ($Type(PVone) = "array") {
     var PV1 : PVone[0];
   } else {
@@ -235,20 +242,20 @@ def PV1_DG1_Encounter(required PVone, DG1, Patient, Condition) {
     class.code : "AMB";
   }
   if (PV1.2.1 ~= "P") {
-    $this : PL_Location(PV1.3, "active");
+    $this : PL_Location(PV1.3, "active", messageType, MSH, sendingOrganization);
   }
   if (PV1.2.1 = "P") {
-    $this : PL_Location(PV1.3, "planned");
+    $this : PL_Location(PV1.3, "planned", messageType, MSH, sendingOrganization);
   }
   type[0] : CWE_CodeableConcept(PV1.4);
   hospitalization.preAdmissionIdentifier : CX_Identifier(PV1.5);
-  $this : PL_Location(PV1.6, "completed");
-  participant[] : Build_Participant(PV1.7[], "ATND", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "attender");
-  participant[] : Build_Participant(PV1.8[], "REF", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "referrer");
-  participant[] : Build_Participant(PV1.9[], "CON", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "consultant");
+  $this : PL_Location(PV1.6, "completed", messageType, MSH, sendingOrganization);
+  participant[] : Build_Participant(PV1.7[], "ATND", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "attender", messageType, MSH, sendingOrganization);
+  participant[] : Build_Participant(PV1.8[], "REF", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "referrer", messageType, MSH, sendingOrganization);
+  participant[] : Build_Participant(PV1.9[], "CON", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "consultant", messageType, MSH, sendingOrganization);
   hospitalization.reAdmission : CWE_CodeableConcept(PV1.13);
   hospitalization.admitSource : CWE_CodeableConcept(PV1.14);
-  participant[] : Build_Participant(PV1.17[], "ADM", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "admitter");
+  participant[] : Build_Participant(PV1.17[], "ADM", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "admitter", messageType, MSH, sendingOrganization);
   identifier[0] : CX_Identifier(PV1.19);
   if (~PV1.19.5) {
     identifier[0].type.coding[0].code : "VN";
@@ -266,13 +273,14 @@ def PV1_DG1_Encounter(required PVone, DG1, Patient, Condition) {
     status : "finished";
   }
   identifier[] : CX_Identifier(PV1.50[]);
-  participant[] : Build_Participant(PV1.52[], "PART", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "Participation");
+  participant[] : Build_Participant(PV1.52[], "PART", "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "Participation", messageType, MSH, sendingOrganization);
   if (DG1 or Condition) {
     diagnosis[] : DG1_Encounter(DG1[], Condition[]);
     episodeOfCare[] : Build_Reference(Output_Resource(CX_DG1_EpisodeOfCare(PV1.54, DG1, Condition, Patient)));
   }
   subject : Build_Reference(Patient);
   id : $UUID();
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   resourceType : "Encounter";
 }
 
@@ -285,7 +293,7 @@ def PV1_DG1_Encounter(required PVone, DG1, Patient, Condition) {
 // Output(s):
 //   AllergyIntolerance: https://www.hl7.org/fhir/allergyintolerance.html
 //
-def AL1_AllergyIntolerance (required AL1, Patient) {
+def AL1_AllergyIntolerance (required AL1, Patient, messageType, MSH, sendingOrganization) {
   category[] : Convert_TerminologyCode(CWE_Code(AL1.2), "http://terminology.hl7.org/CodeSystem/v2-0127", "Allergy_Category");
   type : Convert_TerminologyCode(CWE_Code(AL1.2), "http://terminology.hl7.org/CodeSystem/v2-0127", "Allergy_Type");
   code : CWE_CodeableConcept(AL1.3);
@@ -308,6 +316,7 @@ def AL1_AllergyIntolerance (required AL1, Patient) {
   onsetDateTime : Convert_DateTime(AL1.6);
   patient : Build_Reference(Patient);
   id : $UUID();
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   resourceType : "AllergyIntolerance";
 }
 
@@ -324,7 +333,7 @@ def AL1_AllergyIntolerance (required AL1, Patient) {
 //   Organization: https://www.hl7.org/fhir/organization.html
 //   Practitioner: https://www.hl7.org/fhir/practitioner.html
 //
-def OBX_Observation (required OBX, Patient) {
+def OBX_Observation (required OBX, Patient, messageType, MSH, sendingOrganization) {
   if ($ListLen(OBX.5) > 1) {
     component[] : Build_ObservationComponent(OBX.5[], OBX.2, OBX.3, OBX.6);
   } else {
@@ -342,13 +351,14 @@ def OBX_Observation (required OBX, Patient) {
     status : "registered";
   }
   effectiveDateTime : Convert_DateTime(OBX.14);
-  performer[] : Build_Reference(Output_Resource(XCN_Practitioner(OBX.16[])));
+  performer[] : Build_Reference(Output_Resource(XCN_Practitioner(OBX.16[], messageType, MSH)));
   method : CWE_CodeableConcept(OBX.17);
-  device : Build_Reference(Output_Resource(EI_Device(OBX.18[])));
+  device : Build_Reference(Output_Resource(EI_Device(OBX.18[], messageType, MSH)));
   bodySite : CWE_CodeableConcept(OBX.20[]);
   identifier[] : EI_Identifier(OBX.21, "FILL", "http://terminology.hl7.org/CodeSystem/v2-0203");
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   performer[] : Build_Reference(Output_Resource(XON_XAD_Organization(OBX.23, OBX.24)));
-  performer[] : Build_Reference(Output_Resource(XCN_Practitioner(OBX.25)));
+  performer[] : Build_Reference(Output_Resource(XCN_Practitioner(OBX.25, messageType, MSH, sendingOrganization)));
   subject : Build_Reference(Patient);
   id : $UUID();
   resourceType : "Observation";
@@ -417,8 +427,8 @@ def OBR_ORC_DiagnosticReport(required OBR, ORC, Patient) {
 //   Practitioner: https://www.hl7.org/fhir/practitioner.html
 //   Specimen : https://hl7.org/fhir/specimen.html
 //
-def PARSE_ORDER_OBSERVATION (required ORDER_OBSERVATION, Patient) {
-  var Observation : OBX_Observation(ORDER_OBSERVATION.OBSERVATION[*].OBX[], Patient);
+def PARSE_ORDER_OBSERVATION (required ORDER_OBSERVATION, Patient, messageType, MSH, sendingOrganization) {
+  var Observation : OBX_Observation(ORDER_OBSERVATION.OBSERVATION[*].OBX[], Patient, messageType, MSH, sendingOrganization);
   out Resources : Observation;
 
   var DiagnosticReport : OBR_ORC_DiagnosticReport(ORDER_OBSERVATION.OBR, ORDER_OBSERVATION.COMMON_ORDER.ORC, Patient)
@@ -443,8 +453,8 @@ def PARSE_ORDER_OBSERVATION (required ORDER_OBSERVATION, Patient) {
 //   Provenance: https://www.hl7.org/fhir/provenance.html
 //   Specimen : https://hl7.org/fhir/specimen.html
 //
-def Parse_PATIENT_RESULT (required PATIENT_RESULT) {
-  var Patient : PID_PD1_Patient(PATIENT_RESULT.PATIENT.PID, PATIENT_RESULT.PATIENT.PD1);
+def Parse_PATIENT_RESULT (required PATIENT_RESULT, messageType, MSH, sendingOrganization) {
+  var Patient : PID_PD1_Patient(PATIENT_RESULT.PATIENT.PID, PATIENT_RESULT.PATIENT.PD1, messageType, MSH, sendingOrganization);
   var Patient.contact[] (if PATIENT_RESULT.PATIENT.NK1) : NK1_Contact(PATIENT_RESULT.PATIENT.NK1[]);
   out Resources : Patient;
 
@@ -459,25 +469,30 @@ def Parse_PATIENT_RESULT (required PATIENT_RESULT) {
     out Resources : OBX_Observation(PATIENT_RESULT.PATIENT.PATIENT_OBSERVATION.OBX, Patient);
   }
 
-  $this : PARSE_ORDER_OBSERVATION(PATIENT_RESULT.ORDER_OBSERVATION[], Patient);
+  $this : PARSE_ORDER_OBSERVATION(PATIENT_RESULT.ORDER_OBSERVATION[], Patient, messageType, MSH, sendingOrganization);
 }
 
-def Coverage_Coverage(Coverage, Patient, Encounter) {
+def Coverage_Coverage(Coverage, Patient, Encounter, messageType, MSH, sendingOrganization) {
   type : CWE_CodeableConcept(Coverage.IN1.15);
-  class.name : Coverage.IN1.9;
-  class.value : Coverage.IN1.8
+  class[] : CoverageClass(Coverage.IN1);
   policyHolder : Coverage.IN1.16
-  class.type.coding.code :  "group";
-  subject : Build_Reference(Patient);
-  encounter : Build_Reference(Encounter);
+  beneficiary : Build_Reference(Patient);
   id : $UUID();
+  identifier[]: Source_Identifier(messageType, MSH, sendingOrganization);
   resourceType: "Coverage";
 }
 
-def PR1_Procedure(required PR1, Patient, Encounter) {
+def CoverageClass(IN1) {
+  name : IN1.9;
+  value : IN1.8;
+  type.coding[].code :  "group";
+}
+
+def PR1_Procedure(required PR1, Patient, Encounter, messageType, MSH, sendingOrganization) {
   code : CWE_CodeableConcept(PR1.3);
   subject : Build_Reference(Patient);
   encounter : Build_Reference(Encounter);
   id : $UUID();
+  identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   resourceType : "Procedure";
 }

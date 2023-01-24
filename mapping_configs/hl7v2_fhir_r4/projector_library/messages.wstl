@@ -23,33 +23,37 @@
 //   RelatedPerson: https://www.hl7.org/fhir/stu3/relatedperson.html
 //
 def Transform_ADT(required ADT) {
-  var MessageHeader : MSH_MessageHeader(ADT.MSH);
+  var messageType : "ADT";
+  var sendingOrganization : Output_Resource(HD_Organization(ADT.MSH.4, messageType, ADT.MSH, ""));
+  var MessageHeader : MSH_MessageHeader(ADT.MSH, messageType, sendingOrganization);
   out Resources : MessageHeader;
-  out Resources : HD_Provenance(ADT.MSH.3, ADT.MSH.7, MessageHeader);
-  root Bundle : MSH_Bundle(ADT.MSH.7, ADT.MSH.10);
-  root Provenance : MSH_Provenance(ADT.MSH);
+  out Resources : HD_Provenance(ADT.MSH.3, ADT.MSH.7, MessageHeader, messageType, ADT.MSH, sendingOrganization);
+  root Bundle : MSH_Bundle(ADT.MSH, messageType, sendingOrganization);
+  root Provenance : MSH_Provenance(ADT.MSH, messageType, sendingOrganization);
 
-  var Patient : PID_PD1_Patient(ADT.PID, ADT.PD1);
-  var Patient.contact[] (if ADT.NK1) : NK1_Contact(ADT.NK1[]);
+  var Patient : PID_PD1_Patient(ADT.PID, ADT.PD1, messageType, ADT.MSH, sendingOrganization);
+  var Patient.contact[] (if ADT.NK1) : NK1_Contact(ADT.NK1[], messageType, ADT.MSH, sendingOrganization);
   out Resources : Patient;
 
-  out Resources : PID_Account(ADT.PID.18, Patient);
+  out Resources : PID_Account(ADT.PID.18, Patient, messageType, ADT.MSH, sendingOrganization);
 
-  out Resources : NK1_RelatedPerson(ADT.NK1[], Patient);
+  out Resources : NK1_RelatedPerson(ADT.NK1[], Patient, messageType, ADT.MSH, sendingOrganization);
 
-  var Condition : DG1_Condition(ADT.DG1[], Patient);
+  var Condition : DG1_Condition(ADT.DG1[], Patient, messageType, ADT.MSH, sendingOrganization);
   out Resources : Condition;
 
-  var Encounter : PV1_DG1_Encounter(ADT.PV1, ADT.DG1, Patient, Condition);
+  var Encounter : PV1_DG1_Encounter(ADT.PV1, ADT.DG1, Patient, Condition, messageType, ADT.MSH, sendingOrganization);
   out Resources : Encounter;
 
-  out Resources : AL1_AllergyIntolerance(ADT.AL1[], Patient);
+  out Resources : AL1_AllergyIntolerance(ADT.AL1[], Patient, messageType, ADT.MSH, sendingOrganization);
 
-  out Resources : OBX_Observation(ADT.OBX[], Patient);
+  out Resources : OBX_Observation(ADT.OBX[], Patient, messageType, ADT.MSH, sendingOrganization);
 
-  out Resources : Coverage_Coverage(ADT.INSURANCE[0], Patient, Encounter);
+  if ($IsNotNil(ADT.INSURANCE)) {
+    out Resources : Coverage_Coverage(ADT.INSURANCE[0], Patient, Encounter, messageType, ADT.MSH, sendingOrganization);
+  }
 
-  out Resources : PR1_Procedure(ADT.PR1[0], Patient, Encounter)
+  out Resources : PR1_Procedure(ADT.PR1[0], Patient, Encounter, messageType, ADT.MSH, sendingOrganization)
 }
 
 // Description: Define ADT_A01 HL7v2 Message Type (version 2.9) to FHIR R4 transformation
@@ -429,27 +433,27 @@ def RDE_O11(RDE_O11) {
 }
 
 def Transform_SIU(required SIU) {
-  var MessageHeader : MSH_MessageHeader(SIU.MSH);
+  var messageType : "SIU";
+  var sendingOrganization : Output_Resource(HD_Organization(SIU.MSH.4, messageType, SIU.MSH, ""));
+  var MessageHeader : MSH_MessageHeader(SIU.MSH, messageType, sendingOrganization);
   out Resources : MessageHeader;
-  out Resources : HD_Provenance(SIU.MSH.3, SIU.MSH.7, MessageHeader);
-  root Bundle : MSH_Bundle(SIU.MSH.7, SIU.MSH.10);
-  root Provenance : MSH_Provenance(SIU.MSH);
+  out Resources : HD_Provenance(SIU.MSH.3, SIU.MSH.7, MessageHeader, messageType, SIU.MSH, sendingOrganization);
+  root Bundle : MSH_Bundle(SIU.MSH, messageType, sendingOrganization);
+  root Provenance : MSH_Provenance(SIU.MSH, messageType, sendingOrganization);
 
-  var Patient : PID_PD1_Patient(SIU.PATIENT[0].PID, SIU.PATIENT[0].PD1);
+  var Patient : PID_PD1_Patient(SIU.PATIENT[0].PID, SIU.PATIENT[0].PD1, messageType, SIU.MSH, sendingOrganization);
   var Patient.contact[] (if SIU.NK1) : NK1_Contact(SIU.NK1[]);
-  var Encounter : PV1_DG1_Encounter(SIU.PATIENT[0].PV1, "", Patient, "");
-  var location : Parse_Location(SIU.RESOURCES[0].LOCATION_RESOURCE[0].AIL);
-  var serviceRequest : Parse_ServiceRequest(SIU.RESOURCES[0].SERVICE[0].AIS, Encounter.id, Patient.id);
-  var Appointment : Parse_Appointment(SIU.SCH, location, Patient, serviceRequest);
+  var Encounter : PV1_DG1_Encounter(SIU.PATIENT[0].PV1, "", Patient, "", messageType, SIU.MSH, sendingOrganization);
+  var location : Parse_Location(SIU.RESOURCES[0].LOCATION_RESOURCE[0].AIL, messageType, SIU.MSH, sendingOrganization);
+  var serviceRequest : Parse_ServiceRequest(SIU.RESOURCES[0].SERVICE[0].AIS, Encounter.id, Patient.id, messageType, SIU.MSH, sendingOrganization);
+  var Appointment : Parse_Appointment(SIU.SCH, location, Patient, serviceRequest, messageType, SIU.MSH, sendingOrganization);
 
   out Resources : Encounter;
   out Resources : Patient;
   out Resources : Appointment;
-  out Resources : PID_Account(SIU.PATIENT[0].PID.18, Patient);
+  out Resources : PID_Account(SIU.PATIENT[0].PID.18, Patient, messageType, SIU.MSH);
 }
 
-
-
 def SIU_S12(SIU_S12) {
-$this : Transform_SIU(SIU_S12);
+  $this : Transform_SIU(SIU_S12);
 }
