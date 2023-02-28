@@ -497,5 +497,4 @@ def PR1_Procedure(required PR1, Patient, Encounter, messageType, MSH, sendingOrg
   id : $UUID();
   identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
   resourceType : "Procedure";
-  location: Build_Reference(PR1.23[0].6);
 }
