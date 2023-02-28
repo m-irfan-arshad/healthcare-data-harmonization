@@ -132,6 +132,8 @@ def PID_PD1_Patient(required PID, PD1, messageType, MSH, sendingOrganization) {
   id : PatientID(PID);
   resourceType : "Patient";
   identifier[] : Source_Identifier(messageType, MSH, sendingOrganization);
+  extension[0].url : "http://hl7.org/fhir/StructureDefinition/patient-disability"
+  extension[0].valueCodeableConcept : CWE_CodeableConcept(PD1.6); // disability
 }
 
 // Description: Constructs a FHIR R4 Accout Resource based on V2 PID-18 Segment and Patient Resource
